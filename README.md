@@ -14,9 +14,11 @@ This is the off-site copy of Covex cold recovery. The same file is on covex.stud
 <p align="center">
   <picture>
     <source media="(max-width: 720px)" srcset="assets/readme/recovery-paths-narrow.png">
-    <img src="assets/readme/recovery-paths.png" alt="Two choices, not a sequence. When the site is up, the wallet can sign. When the site is down, this file signs in the browser. Same script, same opcodes. You broadcast to a Kaspa node you choose. The coin never moved to Covex." width="1050">
+    <img src="assets/readme/recovery-paths.png" alt="Two ways to sign, not two steps. When the site is up, the wallet or this file can sign. When the site is down, the saved HTML signs in the page. The wasm is already inside the file. You broadcast to a Kaspa node you choose. The coin never moved to Covex." width="1050">
   </picture>
 </p>
+
+These are two ways to sign, not two steps. The file uses the key you type, or the preimage you paste. It does not fetch a compiler, a wasm file, or a signature. You still choose the node that receives the finished transaction.
 
 ## Save it
 
@@ -55,7 +57,7 @@ The landing page on the site, and the copy here, describe the spends in sentence
 <p align="center">
   <picture>
     <source media="(max-width: 720px)" srcset="assets/readme/spends-narrow.png">
-    <img src="assets/readme/spends.png" alt="Singlesig is 20 pubkey ac. Timelock is lock, b0, then ac. Relative timelock is sequence, b1, then ac. Hashlock is aa 20 hash 88, then ac. Deadman is 63, the owner check, 67, the lock, b0, the heir check, 68. 51 selects the owner. 00 selects the heir. An oracle signature is not invented." width="1050">
+    <img src="assets/readme/spends.png" alt="Bytes the node runs. Singlesig is 20, pubkey, ac. Timelock is lock, b0, ac. Relative timelock is sequence, b1, ac. Hashlock is aa, 20, hash, 88, ac. Deadman is 63, owner, ac, 67, lock, b0, heir, ac, 68. 51 selects the owner. 00 selects the heir. ac on an outcome key is not invented." width="1050">
   </picture>
 </p>
 
