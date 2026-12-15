@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(max-width: 720px)" srcset="assets/readme/hero-narrow.png">
-    <img src="assets/readme/hero.png" alt="Covex Recovery. If the site is down, the coin is still yours." width="1050">
+    <img src="assets/readme/hero.png" alt="Covex. If the site is down, the coin is still yours." width="1050">
   </picture>
 </p>
 
