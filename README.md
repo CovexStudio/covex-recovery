@@ -84,9 +84,9 @@ One HTML file. The signing library and the wasm are inlined, which is why the fi
 
 `family-project.js` is the other file in the download. It lists titles from a covenant-family JSON. The signature is computed in the HTML. Keep both files in the same folder, because the page loads the list from beside itself.
 
-The key is constructed from the 64 hex characters you type. The page clears it after signing. A singlesig satisfier is the 66-byte push: `41`, the 64-byte Schnorr signature, `01`. The other rows in the table above are the same bytes the node runs. The file will not fill in a signature for a key it was not given, and it will not fill in a preimage it was not given.
+You type 64 hex characters. The page builds the key from those characters and clears it after the signature. It will not supply a key you did not type, or a preimage you did not paste. The bytes for each spend are the table above.
 
-Broadcast is a separate step. The file can hand you the finished transaction. You choose the node.
+The finished transaction is yours to broadcast. You choose the node.
 
 ## License
 
