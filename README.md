@@ -1,31 +1,20 @@
-<div align="center">
+<p align="center">
+  <picture>
+    <source media="(max-width: 720px)" srcset="assets/readme/hero-narrow.png">
+    <img src="assets/readme/hero.png" alt="Covex Recovery. If Covex is down, the coin is still yours." width="1050">
+  </picture>
+</p>
 
-```
-#####   #######  #####   #####  #     # ####### #####   #     #
-#    #  #       #       #     # #     # #       #    #   #   #
-#####   #####   #       #     # #     # #####   #####     ###
-#   #   #       #       #     #  #   #  #       #   #      #
-#    #  #######  #####   #####    ###   ####### #    #     #
-
-        if Covex is down, the coin is still yours
-```
-
-Save this file before you need it.
-
-</div>
+<p align="center">Save this file before you need it.</p>
 
 This repository is the off-site copy of Covex cold recovery. The tool is also published on covex.studio. A recovery tool that exists only on the site it is meant to outlive is not a recovery tool. This is the other copy.
 
-```
-  covex.studio up                         covex.studio down
-  ------------------                      ---------------------
-  use the site, or this file              open the file you saved
-  the wallet can sign                     the file signs in the browser
-                                          you broadcast to any Kaspa node
-
-                    the coin never moved to Covex
-                    Kaspa still has the script
-```
+<p align="center">
+  <picture>
+    <source media="(max-width: 720px)" srcset="assets/readme/recovery-paths-narrow.png">
+    <img src="assets/readme/recovery-paths.png" alt="When covex.studio is up, use the site or this file, and the wallet can sign. When the site is down, open the file you saved. The file signs in the browser. You broadcast to any Kaspa node. The coin never moved to Covex. Kaspa still has the script." width="1050">
+  </picture>
+</p>
 
 ## Save it
 
