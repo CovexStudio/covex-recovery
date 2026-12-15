@@ -18,7 +18,7 @@ This is the off-site copy of Covex cold recovery. The same file is on covex.stud
   </picture>
 </p>
 
-These are two ways to sign, not two steps. The file uses the key you type, or the preimage you paste. It does not fetch a compiler, a wasm file, or a signature. You still choose the node that receives the finished transaction.
+These are two ways to sign, not two steps. The file uses the key you type, or the preimage you paste. It does not fetch a compiler, a wasm file, or a signature. The signed transaction leaves the page in one of two ways. **Export signed-tx JSON** gives it to you to submit from any Kaspa node you choose. **Broadcast over wRPC** sends it to `wss://api.kaspa.org/borsh`, then `wss://kas.fyi/borsh`, then a node the Kaspa resolver finds. Neither path goes to Covex.
 
 ## Save it
 
@@ -46,7 +46,23 @@ d95fbbfcf47ab0973dc6dfffbf48d690bd6c14cac286e93ec051223092bf6ceb  covex-cold-rec
 
 Built 14 December 2026 from the Covex studio tree. Size 16,069,624 bytes. The signing library and the wasm are inlined. Rebuild from [Covex](https://github.com/CovexStudio/Covex) with `npm run build` inside `frontend/`. The builder is `frontend/tools/cold-recovery/`. This repository holds the built file so you do not have to compile it during an outage.
 
+A rebuild from Covex main gives the same bytes and the same sha256. That was checked on 15 December 2026 with `npm ci` and `npm run build`. The same tree checks the built file with `npm run check:cold-tool` (20 kinds), `npm run check:cold-tool-satisfier` (23 kind and branch vectors, byte for byte) and `npm run check:cold-tool-wasm-glue` (9 browser signing rules).
+
 ## What it does
+
+```mermaid
+flowchart TB
+  K["Recovery kit you saved<br/>when the covenant was created"] --> O["Open covex-cold-recovery.html<br/>family-project.js beside it"]
+  O --> L{"Online?"}
+  L -->|"yes, if you press Look up"| U["Coin read from api.kaspa.org"]
+  L -->|"no"| M["Type the transaction id, output index<br/>and amount from any explorer"]
+  U --> B["Build and sign, in the page<br/>version 0, empty payload"]
+  M --> B
+  Y["Your 64 hex key<br/>or the preimage you paste"] --> B
+  B --> C["Key cleared from the form"]
+  C --> X["Export or copy the signed transaction JSON<br/>submit it from any node you choose"]
+  C --> W["Broadcast over wRPC<br/>wss://api.kaspa.org/borsh, then wss://kas.fyi/borsh,<br/>then a node the Kaspa resolver finds"]
+```
 
 Open the HTML in a current browser. Paste the recovery kit you saved when the covenant was created. The page can ask the public Kaspa API at `api.kaspa.org` for the coin, when you are online and you ask it to look the coin up. That request does not go to Covex, and it does not include your key.
 
@@ -88,7 +104,7 @@ One HTML file. The signing library and the wasm are inlined, which is why the fi
 
 You type 64 hex characters. The page builds the key from those characters and clears it after the signature. It will not supply a key you did not type, or a preimage you did not paste. The bytes for each spend are the table above.
 
-The finished transaction is yours to broadcast. You choose the node.
+The finished transaction is yours to send. Export it to choose the node yourself, or press Broadcast over wRPC to use the public nodes named above.
 
 ## License
 
