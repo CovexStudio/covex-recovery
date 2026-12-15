@@ -12,7 +12,7 @@ This is the off-site copy of Covex cold recovery. The same file is on covex.stud
 <p align="center">
   <picture>
     <source media="(max-width: 720px)" srcset="assets/readme/recovery-paths-narrow.png">
-    <img src="assets/readme/recovery-paths.png" alt="When the site is up, use the site or this file. The wallet can sign. When the site is down, open the file you saved. It signs in the browser. You broadcast to a Kaspa node you choose. The coin never moved to Covex." width="1050">
+    <img src="assets/readme/recovery-paths.png" alt="Two choices, not a sequence. When the site is up, the wallet can sign. When the site is down, this file signs in the browser. Same script, same opcodes. You broadcast to a Kaspa node you choose. The coin never moved to Covex." width="1050">
   </picture>
 </p>
 
@@ -49,6 +49,26 @@ Open the HTML in a current browser. Paste the recovery kit you saved when the co
 Signing happens in the page. The key is cleared after you sign. The file does not mention covex.studio. Broadcasting the finished transaction is a separate step you take, to a Kaspa node you choose.
 
 The landing page on the site, and the copy here, describe the spends in sentences. A singlesig, timelock, relative timelock, hashlock, or deadman branch you hold the key for. A revealed-secret branch, once you have the preimage. A refund branch after the lock in the script has passed. An oracle win still needs that outcome key's signature. This file will not invent one.
+
+<p align="center">
+  <picture>
+    <source media="(max-width: 720px)" srcset="assets/readme/spends-narrow.png">
+    <img src="assets/readme/spends.png" alt="Singlesig is 20 pubkey ac. Timelock is lock, b0, then ac. Relative timelock is sequence, b1, then ac. Hashlock is aa 20 hash 88, then ac. Deadman is 63, the owner check, 67, the lock, b0, the heir check, 68. 51 selects the owner. 00 selects the heir. An oracle signature is not invented." width="1050">
+  </picture>
+</p>
+
+The same sentences, as the bytes the node runs. `b0` and `b1` pop the lock they check. There is no drop opcode after them.
+
+| Spend | Bytes | What has to be true |
+|---|---|---|
+| Singlesig | `20 <pubkey> ac` | The key you hold. |
+| Timelock | `<lock> b0`, then `ac` | The absolute lock has passed. `b0` pops it. |
+| Relative timelock | `<sequence> b1`, then `ac` | The relative lock has passed. `b1` pops it. |
+| Hashlock | `aa 20 <hash> 88`, then `ac` | The preimage hashes to the value in the script. |
+| Deadman | `63`, owner, `ac`, `67`, lock, `b0`, heir, `ac`, `68` | `51` selects the owner. `00` selects the heir. |
+| Revealed secret | preimage, then `aa` | You already have the preimage. |
+| Refund | the lock, then the key | The lock in the script has passed. |
+| Oracle | `ac` on the outcome key | That signature is required. This file will not invent it. |
 
 ## When the site is down
 
