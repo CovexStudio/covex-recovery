@@ -34,7 +34,7 @@ Download both of these and keep them in the same folder:
 - [covex-cold-recovery.html](covex-cold-recovery.html)
 - [family-project.js](family-project.js)
 
-The HTML loads `family-project.js` from beside itself. One file without the other is an incomplete copy. GitHub Pages also serves them together at the Pages URL for this repository, which is a second place to fetch them if covex.studio is down. A copy already on your disk is the one that works with no GitHub either.
+The HTML loads `family-project.js` from beside itself. One file without the other is an incomplete copy. GitHub Pages serves them together at https://covexstudio.github.io/covex-recovery/ . That is a second place to fetch them if covex.studio is down. A copy already on your disk is the one that works with no GitHub either.
 
 ## Check the file
 
