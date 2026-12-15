@@ -14,7 +14,7 @@ This is the off-site copy of Covex cold recovery. The same file is on covex.stud
 <p align="center">
   <picture>
     <source media="(max-width: 720px)" srcset="assets/readme/recovery-paths-narrow.png">
-    <img src="assets/readme/recovery-paths.png" alt="Two ways to sign, not two steps. When the site is up, the wallet or this file can sign. When the site is down, the saved HTML signs in the page. The wasm is already inside the file. You broadcast to a Kaspa node you choose. The coin never moved to Covex." width="1050">
+    <img src="assets/readme/recovery-paths.png" alt="Two ways to sign, not two steps. When the site is up, the wallet or this file can sign. When the site is down, the saved HTML signs in the page. The wasm is already inside the file. Export the signed transaction to send it from a Kaspa node you choose, or press Broadcast to use public nodes. The coin never moved to Covex." width="1050">
   </picture>
 </p>
 
