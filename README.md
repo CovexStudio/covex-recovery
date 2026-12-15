@@ -5,6 +5,8 @@
   </picture>
 </p>
 
+<p align="center">If the site is down, the coin is still yours.</p>
+
 <p align="center">Save this file before you need it.</p>
 
 This is the off-site copy of Covex cold recovery. The same file is on covex.studio. A recovery tool that exists only on the site it is meant to outlive is useless, so this is the other copy.
