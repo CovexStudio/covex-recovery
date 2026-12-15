@@ -57,7 +57,7 @@ The landing page on the site, and the copy here, describe the spends in sentence
 <p align="center">
   <picture>
     <source media="(max-width: 720px)" srcset="assets/readme/spends-narrow.png">
-    <img src="assets/readme/spends.png" alt="Bytes the node runs. Singlesig is 20, pubkey, ac. Timelock is lock, b0, ac. Relative timelock is sequence, b1, ac. Hashlock is aa, 20, hash, 88, ac. Deadman is 63, owner, ac, 67, lock, b0, heir, ac, 68. 51 selects the owner. 00 selects the heir. ac on an outcome key is not invented." width="1050">
+    <img src="assets/readme/spends.png" alt="Alternatives, not steps. Singlesig is 20, pubkey, ac. Timelock is lock, b0. Relative timelock is sequence, b1. Hashlock is aa, 20, hash, 88. Deadman is 63, owner, ac, 67, lock, b0, heir, ac, 68. 51 selects the owner. 00 selects the heir. A revealed secret is the preimage, then aa. A refund is the lock, then the key. ac on an outcome key is not invented." width="1050">
   </picture>
 </p>
 
