@@ -6,4 +6,4 @@ Covex does not custody the coin. The backend is written to refuse to start if it
 
 Keep the file, and `family-project.js`, before you need them. Check the SHA-256 in [README.md](README.md). Type a key only into a file whose digest matches.
 
-The rest of the product is [Covex](https://github.com/CovexStudio/Covex) and [Covex Wallet](https://github.com/CovexStudio/Covex-Wallet). Kaspa is the reason a file like this can be honest: proof of work, blocks in parallel, and the script inside the coin.
+The rest of the product is [Covex](https://github.com/CovexStudio/Covex) and [Covex Wallet](https://github.com/CovexStudio/Covex-Wallet). The script stays on the coin. This file is how you build the spend without the website.
