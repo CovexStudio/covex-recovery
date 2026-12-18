@@ -1,111 +1,105 @@
-<p align="center">
-  <picture>
-    <source media="(max-width: 720px)" srcset="assets/readme/hero-narrow.png">
-    <img src="assets/readme/hero.png" alt="Covex. If the site is down, the coin is still yours." width="1050">
-  </picture>
-</p>
+<picture>
+  <source media="(max-width: 720px)" srcset="assets/guide/hero-mobile.svg">
+  <img src="assets/guide/hero.svg" alt="Covex cold recovery. Check the files. Keep your kit." width="1200">
+</picture>
 
-<p align="center">If the site is down, the coin is still yours.</p>
+**[Download the HTML](covex-cold-recovery.html?raw=true)** · **[Download the companion script](family-project.js?raw=true)** · [Checksums](SHA256SUMS) · [Recovery guide](docs/index.md)
 
-<p align="center">Save this file before you need it.</p>
+# Covex Recovery
 
-This is the off-site copy of Covex cold recovery. The same file is on covex.studio. A recovery tool that exists only on the site it is meant to outlive is useless, so this is the other copy.
+Build a spend for a supported Kaspa covenant when Covex is unavailable. The HTML contains the signing library and WebAssembly module. The companion script reads family project files. Keep both together, plus the recovery kit you saved when creating or funding the covenant.
 
-<p align="center">
-  <picture>
-    <source media="(max-width: 720px)" srcset="assets/readme/recovery-paths-narrow.png">
-    <img src="assets/readme/recovery-paths.png" alt="Two ways to sign, not two steps. When the site is up, the wallet or this file can sign. When the site is down, the saved HTML signs in the page. The wasm is already inside the file. Export the signed transaction to send it from a Kaspa node you choose, or press Broadcast to use public nodes. The coin never moved to Covex." width="1050">
-  </picture>
-</p>
+**This tool cannot recover a lost wallet, replace a missing signature or override a lock.** Check your kit's claimability and save any required evidence before you need it.
 
-These are two ways to sign, not two steps. The file uses the key you type, or the preimage you paste. It does not fetch a compiler, a wasm file, or a signature. The signed transaction leaves the page in one of two ways. **Export signed-tx JSON** gives it to you to submit from any Kaspa node you choose. **Broadcast over wRPC** sends it to `wss://api.kaspa.org/borsh`, then `wss://kas.fyi/borsh`, then a node the Kaspa resolver finds. Neither path goes to Covex.
+## Save and verify
 
-## Save it
+Get the files above from a trusted revision of this repository, or use the [download page](https://covexstudio.github.io/covex-recovery/). Compare [SHA256SUMS](SHA256SUMS) with a copy you already trust or one verified through an independent channel. Files and a checksum obtained together can be altered together.
 
-Download both of these and keep them in the same folder:
+Keep these three files in one clean directory. Confirm that your browser preserved the exact names.
 
-- [covex-cold-recovery.html](covex-cold-recovery.html)
-- [family-project.js](family-project.js)
+| File | Purpose |
+| --- | --- |
+| [covex-cold-recovery.html](covex-cold-recovery.html) | The local tool and embedded signing library |
+| [family-project.js](family-project.js) | The adjacent script for reading a family project |
+| [SHA256SUMS](SHA256SUMS) | The expected SHA-256 values for both files |
 
-The HTML loads `family-project.js` from beside itself. One file without the other is an incomplete copy. GitHub Pages serves them together at https://covexstudio.github.io/covex-recovery/ . That is a second place to fetch them if covex.studio is down. A copy already on your disk is the one that works with no GitHub either.
+Run **one** verification command from that directory. Both files must pass. If either is missing or differs, stop before opening the tool. Obtain a matching pair from a known revision.
 
-## Check the file
+### Linux
 
-```bash
-sha256sum covex-cold-recovery.html family-project.js
+```sh
+sha256sum --check SHA256SUMS
 ```
 
-Expected:
+### macOS
 
-```
-d95fbbfcf47ab0973dc6dfffbf48d690bd6c14cac286e93ec051223092bf6ceb  covex-cold-recovery.html
-65ea14755860889854575736ca450458a9af39879c970f32bc99baaa94f00e40  family-project.js
-```
-
-`SHA256SUMS` in this repository is the same digest. If the HTML does not match, do not type a key into it.
-
-Built 14 December 2026 from the Covex studio tree. Size 16,069,624 bytes. The signing library and the wasm are inlined. Rebuild from [Covex](https://github.com/CovexStudio/Covex) with `npm run build` inside `frontend/`. The builder is `frontend/tools/cold-recovery/`. This repository holds the built file so you do not have to compile it during an outage.
-
-A rebuild from Covex main gives the same bytes and the same sha256. That was checked on 15 December 2026 with `npm ci` and `npm run build`. The same tree checks the built file with `npm run check:cold-tool` (20 kinds), `npm run check:cold-tool-satisfier` (23 kind and branch vectors, byte for byte) and `npm run check:cold-tool-wasm-glue` (9 browser signing rules).
-
-## What it does
-
-```mermaid
-flowchart TB
-  K["Recovery kit you saved<br/>when the covenant was created"] --> O["Open covex-cold-recovery.html<br/>family-project.js beside it"]
-  O --> L{"Online?"}
-  L -->|"yes, if you press Look up"| U["Coin read from api.kaspa.org"]
-  L -->|"no"| M["Type the transaction id, output index<br/>and amount from any explorer"]
-  U --> B["Build and sign, in the page<br/>version 0, empty payload"]
-  M --> B
-  Y["Your 64 hex key<br/>or the preimage you paste"] --> B
-  B --> C["Key cleared from the form"]
-  C --> X["Export or copy the signed transaction JSON<br/>submit it from any node you choose"]
-  C --> W["Broadcast over wRPC<br/>wss://api.kaspa.org/borsh, then wss://kas.fyi/borsh,<br/>then a node the Kaspa resolver finds"]
+```sh
+shasum -a 256 -c SHA256SUMS
 ```
 
-Open the HTML in a current browser. Paste the recovery kit you saved when the covenant was created. The page can ask the public Kaspa API at `api.kaspa.org` for the coin, when you are online and you ask it to look the coin up. That request does not go to Covex, and it does not include your key.
+### Windows PowerShell
 
-Signing happens in the page. The key is cleared after you sign. The file does not mention covex.studio. Broadcasting the finished transaction is a separate step you take, to a Kaspa node you choose.
-
-The landing page on the site, and the copy here, describe the spends in sentences. A singlesig, timelock, relative timelock, hashlock, or deadman branch you hold the key for. A revealed-secret branch, once you have the preimage. A refund branch after the lock in the script has passed. An oracle win still needs that outcome key's signature. This file will not invent one.
-
-<p align="center">
-  <picture>
-    <source media="(max-width: 720px)" srcset="assets/readme/spends-narrow.png">
-    <img src="assets/readme/spends.png" alt="Alternatives, not steps. Singlesig is 20, pubkey, ac. Timelock is lock, b0. Relative timelock is sequence, b1. Hashlock is aa, 20, hash, 88. Deadman is 63, owner, ac, 67, lock, b0, heir, ac, 68. 51 selects the owner. 00 selects the heir. A revealed secret is the preimage, then aa. A refund is the lock, then the key. ac on an outcome key is not invented." width="1050">
-  </picture>
-</p>
-
-The same sentences, as the bytes the node runs. `b0` and `b1` pop the lock they check. There is no drop opcode after them.
-
-| Spend | Bytes | What has to be true |
-|---|---|---|
-| Singlesig | `20 <pubkey> ac` | The key you hold. |
-| Timelock | `<lock> b0`, then `ac` | The absolute lock has passed. `b0` pops it. |
-| Relative timelock | `<sequence> b1`, then `ac` | The relative lock has passed. `b1` pops it. |
-| Hashlock | `aa 20 <hash> 88`, then `ac` | The preimage hashes to the value in the script. |
-| Deadman | `63`, owner, `ac`, `67`, lock, `b0`, heir, `ac`, `68` | `51` selects the owner. `00` selects the heir. |
-| Revealed secret | preimage, then `aa` | You already have the preimage. |
-| Refund | the lock, then the key | The lock in the script has passed. |
-| Oracle | `ac` on the outcome key | That signature is required. This file will not invent it. |
+```powershell
+$manifest = Get-Content -LiteralPath .\SHA256SUMS -ErrorAction Stop
+foreach ($file in 'covex-cold-recovery.html', 'family-project.js') {
+    $expected = @($manifest | Where-Object {
+        $_ -match ('^[a-fA-F0-9]{64}  ' + [regex]::Escape($file) + '$')
+    })
+    if ($expected.Count -ne 1) { throw "Missing or duplicate entry for $file" }
+    $actual = Get-FileHash -LiteralPath $file -Algorithm SHA256 -ErrorAction Stop
+    if ($actual.Hash -ne $expected[0].Substring(0, 64)) { throw "Mismatch for $file" }
+    Write-Output "Verified $file"
+}
+```
 
 ## When the site is down
 
-The script is on the coin. A Kaspa node runs it and does not ask Covex. You need the script, the key or the preimage the script demands, and a node to hand the signed transaction to. This file is that path.
+<picture>
+  <source media="(max-width: 720px)" srcset="assets/guide/flow-mobile.svg">
+  <img src="assets/guide/flow.svg" alt="Verify both files, load the saved kit, review the unspent output and chosen branch, then export a supported signed transaction." width="1200">
+</picture>
 
-An outage of covex.studio is an outage of a website. Kaspa has produced blocks at ten per second since May 2025, and covenant script has been valid since Toccata in June 2026.
+1. On a trusted offline device, open the verified local HTML. Use **Load from file** or **Parse kit**. Review **Claimability for this kit**. Stop if your branch is unsupported or requires evidence you lack.
+2. Confirm the current unspent transaction ID, output index and amount in sompi against a trusted chain view. Enter them manually for offline work. A previous state of a continuing covenant may already be spent.
+3. Check the destination, fee, required signatures, branch and any time or sequence conditions. Use only a verified local copy for private inputs. Never provide a wallet phrase to a website, support request or issue.
+4. **Build and sign (local)** prepares a transaction on the device. **Export signed-tx JSON** lets you transfer it for separate submission. Keep it private. Anyone holding a complete signed transaction can submit it, and its witness may reveal a preimage.
+5. Check the transaction ID and the resulting output on Kaspa. If submission status is unclear, look it up before trying again.
 
-## What is inside the file
+<p align="center">
+  <a href="assets/guide/files.jpg"><img src="assets/guide/files.jpg" width="31%" alt="Download page with links for both files"></a>
+  <a href="assets/guide/kit.jpg"><img src="assets/guide/kit.jpg" width="31%" alt="Empty local recovery tool showing the kit import and claimability panels"></a>
+  <a href="assets/guide/export.jpg"><img src="assets/guide/export.jpg" width="31%" alt="Inactive build, broadcast and export controls before any kit is supplied"></a>
+</p>
 
-One HTML file. The signing library and the wasm are inlined, which is why the file is 16,069,624 bytes. It does not fetch a wasm from the network, and it does not fetch one from beside itself. Chrome will not build a `WebAssembly.Instance` synchronously for a module this large, so the file instantiates the module asynchronously from the bytes already in the page. The builder that does this is `frontend/tools/cold-recovery/build-cold-tool.mjs` in [Covex](https://github.com/CovexStudio/Covex). It aborts if the vendored glue is not the shape it knows how to patch. A silent build of a file that cannot start is worse than a failed build.
+*The download page and the empty tool rendered locally with network access blocked. No recovery kit, keys or signed transaction were used.*
 
-`family-project.js` is the other file in the download. It lists titles from a covenant-family JSON. The signature is computed in the HTML. Keep both files in the same folder, because the page loads the list from beside itself.
+## What requires a network
 
-You type 64 hex characters. The page builds the key from those characters and clears it after the signature. It will not supply a key you did not type, or a preimage you did not paste. The bytes for each spend are the table above.
+| Operation | Connection |
+| --- | --- |
+| Verify files, parse a saved kit and inspect a branch | Local |
+| Build and sign a supported spend with all required inputs | Local |
+| **Look up the coin on Kaspa** | Requests public chain data from an external API |
+| Export the transaction | Local |
+| **Broadcast over wRPC** | Sends the transaction to a Kaspa node. This can move real funds. |
 
-The finished transaction is yours to send. Export it to choose the node yourself, or press Broadcast over wRPC to use the public nodes named above.
+For an offline workflow, keep the signing device disconnected and use a separate trusted device for chain data and submission. A matching checksum establishes file integrity against the chosen manifest. It cannot establish that the selected output is unspent, the destination is correct or the script accepts the witness.
 
-## License
+## Reproduce the files
 
-[MIT](LICENSE). Same as [Covex](https://github.com/CovexStudio/Covex).
+The [builder](https://github.com/CovexStudio/Covex/tree/main/frontend/tools/cold-recovery) lives in Covex. With sibling checkouts of both projects and Node.js 22, run the following from the directory containing them.
+
+```sh
+cd Covex/frontend
+npm ci
+npm run build:cold-tool
+npm run check:cold-tool
+npm run check:cold-tool-satisfier
+npm run check:cold-tool-wasm-glue
+cd public/tools/cold-recovery
+sha256sum --check ../../../../../covex-recovery/SHA256SUMS
+```
+
+Use a matching Covex source revision. If the build differs, review the source and artifact history before using it. See [recovery requirements and troubleshooting](docs/index.md).
+
+[Covex](https://github.com/CovexStudio/Covex) · [Covex Wallet](https://github.com/CovexStudio/Covex-Wallet) · [Contributing](CONTRIBUTING.md) · [MIT license](LICENSE)
