@@ -7,6 +7,8 @@
 
 # Covex Recovery
 
+**Saved a Logic Studio project instead?** Use the [separate project recovery guide](docs/project-recovery.md) for a public project JSON file. Keep the two original cold kit files together for existing recovery kits.
+
 Build a spend for a supported Kaspa covenant when Covex is unavailable. The HTML contains the signing library and WebAssembly module. The companion script reads family project files. Keep both together, plus the recovery kit you saved when creating or funding the covenant.
 
 **This tool cannot recover a lost wallet, replace a missing signature or override a lock.** Check your kit's claimability and save any required evidence before you need it.
