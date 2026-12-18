@@ -1,5 +1,9 @@
 # Preparing a recovery kit
 
+First [identify your file](../README.md#which-file-do-you-have). A public source archive and a recovery project can both contain a file named `project.json`. Check the format and the original export method before selecting a tool. Never enter private wallet information into a downloaded event page.
+
+For each funded coin, keep the network, transaction ID, output index, amount, script, spending conditions and recovery instructions together. A successor transaction can change the live outpoint and the required witness. Update the record when the state changes. Store sensitive material separately.
+
 [Verify both files](../README.md#save-and-verify) · [Open the download page](https://covexstudio.github.io/covex-recovery/) · [Builder source](https://github.com/CovexStudio/Covex/tree/main/frontend/tools/cold-recovery)
 
 <picture>
