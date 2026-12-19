@@ -1,1 +1,3 @@
 covex-cold-recovery.html binary
+releases/*/*.zip binary
+releases/*/SHA256SUMS text eol=lf
