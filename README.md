@@ -16,9 +16,12 @@ Build a spend for a supported Kaspa covenant when Covex is unavailable. The HTML
 | What you saved | Your next step |
 | --- | --- |
 | A covenant recovery kit | [Verify the two files](#save-and-verify) and open the HTML offline. Check which spending path the kit supports. |
-| A public Logic Studio project | Follow the [project recovery guide](docs/project-recovery.md) for the separate tool and its supported paths. |
+| A public Logic Studio v1 project | [Verify the offline ZIP](docs/offline-kit.md) and open `project-recovery.html`. [Earlier single-file release](docs/project-recovery.md) |
+| A Co-sign v1 transaction | [Save the offline ZIP](releases/20261219/covex-recovery-20261219.zip?raw=true) and [verify it](docs/offline-kit.md). Open `partial-recovery.html` with independent input records. |
 | A published application ZIP | [Inspect the archive](https://github.com/CovexStudio/Covex/blob/main/docs/event-inspection.md#check-an-application-archive). Its `project.json` describes a publication. Keep the recovery kit separately. |
 | Only the event link | Save the rules, redeem script and outpoint while they are available. Confirm what signatures and other evidence the spend requires. |
+
+The two offline ZIP tools accept public data and external signatures. They cannot discover coins, sign with a private key or submit a transaction. The original signer below has a separate verification process.
 
 ## Save and verify
 

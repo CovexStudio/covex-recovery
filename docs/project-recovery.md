@@ -2,6 +2,8 @@
 
 Use this route if you saved a **version 1 public Logic Studio project**, including all required public keys. For a cold recovery kit or family project, [use the original two files](../README.md#save-and-verify). The formats serve different purposes.
 
+The instructions below refer to the **historical standalone file**. The newer [dated ZIP](offline-kit.md) includes a rebuilt project tool and a separate Co-sign tool. Always use the checksums for the release you chose.
+
 ## Prepare while you have access
 
 1. Save your exported project JSON, its original locking address, transaction ID, output index, script and exact amount in sompi. Record each successor output separately. Keep the keys, approvals and preimages required by the relevant branch secure and separate.
@@ -45,7 +47,9 @@ The tool does not discover live coins, hold keys, sign on your behalf, contact a
 
 Unsupported cases include opaque script programs, draft keys, multiple inputs, bound coins, ECDSA and alternative sighash flags. An exact output must leave enough value for the estimated fee without excessive overpayment. The tool applies the [Studio planner limits](https://github.com/CovexStudio/Covex/blob/main/docs/logic-studio.md#funding-and-spending-with-public-keys). For a successor lock, keep the corresponding redeem script and spending information.
 
-From the matching [Covex source](https://github.com/CovexStudio/Covex/tree/main/frontend/tools/project-recovery), run the following in `frontend` with Node.js 22 and the lockfile. Compare the resulting HTML against the independent SHA-256 reference above. If you have a different revision or the digest differs, stop and check the matching release before use.
+## Reproduce the historical build
+
+Use the [original Covex revision](https://github.com/CovexStudio/Covex/tree/f15ef3071f44ad943b49124f6984deae01db36a1/frontend/tools/project-recovery) with Node.js 22. In `frontend/` run
 
 ```sh
 npm ci
@@ -53,4 +57,4 @@ node tools/project-recovery/build.mjs
 node scripts/check-project-recovery.mjs
 ```
 
-The browser check requires a local Playwright Chromium installation and generates temporary test participants. It verifies a two-of-three signature set and a transaction export without a live wallet or node.
+Check `dist/tools/project-recovery.html` against [the original checksum](../project-recovery.sha256). The browser check requires local Playwright Chromium and generates temporary test participants. It verifies a two-of-three signature set and transaction export without a live wallet. For a build from a newer checkout, follow [the dated ZIP guide](offline-kit.md#reproduce-the-archive).

@@ -11,6 +11,8 @@ For each funded coin, keep the network, transaction ID, output index, amount, sc
   <img src="../assets/guide/ecosystem.svg" alt="Covex publishes the interface. Covex Wallet signs after approval. Kaspa verifies the spend. Offline recovery provides a separate path for supported contracts." width="1200">
 </picture>
 
+For a Logic Studio project or Co-sign request, [verify the separate ZIP](offline-kit.md). It works offline and needs no companion script.
+
 ## What to keep
 
 - A trusted revision of the HTML, the matching [companion script](../family-project.js) and an independently retained [checksum manifest](../SHA256SUMS).
