@@ -19,9 +19,12 @@ Prepare a spend for a supported Kaspa covenant without opening Studio. Choose th
 | A public Logic Studio v1 project | [Verify the offline ZIP](docs/offline-kit.md) and open `project-recovery.html`. [Earlier single-file release](docs/project-recovery.md) |
 | A Co-sign v1 transaction | [Save the offline ZIP](releases/20261219-r2/covex-recovery-20261219-r2.zip?raw=true) and [verify it](docs/offline-kit.md). Open `partial-recovery.html` with independent input records. |
 | A published application ZIP | [Inspect the archive](https://github.com/CovexStudio/Covex/blob/main/docs/event-inspection.md#check-an-application-archive). Its `project.json` describes a publication. Keep the recovery kit separately. |
+| A `covex.spend.v1` public record | [Check its fields and lock](https://github.com/CovexStudio/Covex/blob/main/docs/external-projects.md) or inspect it in [Build → Spend](https://covex.studio/build?mode=spend). The ZIP tools still need their original Logic or Co-sign input. |
 | Only the event link | Save the rules, redeem script and outpoint while they are available. Confirm what signatures and other evidence the spend requires. |
 
 The two offline ZIP tools accept public data and external signatures. They cannot discover coins, sign with a private key or submit a transaction. The original signer below has a separate verification process.
+
+A public record can preserve a redeem script, output reference and public state. Verify the current coin independently. Keep any [wallet approvals](https://github.com/CovexStudio/Covex-Wallet#before-you-approve), preimages and private recovery material separate. An old kit containing a secret must stay offline. A successful import cannot establish that a spending path remains available.
 
 ### When to save your records
 
