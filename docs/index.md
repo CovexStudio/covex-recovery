@@ -4,18 +4,18 @@ First [identify your file](../README.md#which-file-do-you-have). A public source
 
 For each funded coin, keep the network, transaction ID, output index, amount, script, spending conditions and recovery instructions together. A successor transaction can change the live outpoint and the required witness. Update the record when the state changes. Store sensitive material separately.
 
-[Verify both files](../README.md#save-and-verify) · [Open the download page](https://covexstudio.github.io/covex-recovery/) · [Builder source](https://github.com/CovexStudio/Covex/tree/main/frontend/tools/cold-recovery)
+[Verify both files](../README.md#verify-the-december-20-signer) · [Open the download page](https://covexstudio.github.io/covex-recovery/) · [Builder source](https://github.com/CovexStudio/Covex/tree/main/frontend/tools/cold-recovery)
 
 <picture>
   <source media="(max-width: 720px)" srcset="../assets/guide/ecosystem-mobile.svg">
   <img src="../assets/guide/ecosystem.svg" alt="Covex publishes the interface. Covex Wallet signs after approval. Kaspa verifies the spend. Offline recovery provides a separate path for supported contracts." width="1200">
 </picture>
 
-For a public Logic Studio v1 project or a mainnet Co-sign v1 request, [verify the revision 2 ZIP](offline-kit.md). It works offline and needs no companion script. The rest of this guide covers the original signer.
+For a public Logic Studio v1 project or a mainnet Co-sign v1 request, [verify the December 20 ZIP](offline-kit.md). It works offline and needs no companion script. The rest of this guide covers the standalone signer.
 
 ## What to keep
 
-- A trusted revision of the HTML, the matching [companion script](../family-project.js) and an independently retained [checksum manifest](../SHA256SUMS).
+- A trusted revision of the HTML, the matching [companion script](../family-project.js) and an independently retained [checksum manifest](../releases/cold-20261220/SHA256SUMS).
 - The recovery kit JSON for each covenant you depend on. Retain the original script, network, branch rules and any updated state needed to identify the current output.
 - A separate, protected backup of the wallet credentials you control. Do not include wallet secrets in a project file, issue, screenshot or support message.
 - The requirements for each branch. Record who must supply an outcome, preimage or co-signature and whether an independent refund actually exists.
@@ -39,7 +39,7 @@ A timeout does not create a refund path by itself. A displayed outcome cannot su
 
 ## Practice without signing
 
-After [checking both files](../README.md#save-and-verify), disconnect the device from the network and open the local HTML in a current browser. Wait for the offline readiness message. Confirm that the kit importer appears and that the family project section is available. You can stop here without entering any private information.
+After [checking both files](../README.md#verify-the-december-20-signer), disconnect the device from the network and open the local HTML in a current browser. Wait for **Local signer ready**. If the page says **Public inspection only**, open the verified HTML directly on the offline device. Confirm that the kit importer appears and that the family project section is available. You can stop here without entering any private information.
 
 For software testing, use disposable fixtures only. The [source checks](../README.md#reproduce-the-files) compare claimability data and satisfiers and check the browser glue code. They cannot establish that an arbitrary real output remains spendable.
 

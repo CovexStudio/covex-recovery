@@ -2,7 +2,7 @@
 
 Use this route if you saved a **version 1 public Logic Studio project**, including all required public keys. For a cold recovery kit or family project, [use the original two files](../README.md#save-and-verify). The formats serve different purposes.
 
-The instructions below refer to the **historical standalone file**. The newer [dated ZIP](offline-kit.md) includes a rebuilt project tool and a separate Co-sign tool. For a project with SHA-256 spending conditions, use revision 2 of the ZIP. Always use the checksums for the release you chose.
+The instructions below refer to the **historical standalone file**. The newer [dated ZIP](offline-kit.md) includes a rebuilt project tool and a separate Co-sign tool. For a project with SHA-256 spending conditions, use the December 20 ZIP or the December 19 revision 2 ZIP. Always use the checksums for the release you chose.
 
 ## Prepare while you have access
 
