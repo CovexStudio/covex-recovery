@@ -2,7 +2,7 @@
 
 Covex Recovery helps you exercise an existing spending right when the event interface is unavailable. The original covenant determines who may spend, what evidence they need and where funds may go.
 
-For a covenant kit or family project, [verify the original signer and companion](README.md#save-and-verify). Check the specific branch before using the signer offline.
+For a covenant kit or family project, [verify the original signer and Project reader](README.md#save-and-verify). Check the specific branch before using the signer offline.
 
 For a public Logic Studio v1 project or mainnet Co-sign v1 request, [verify the dated ZIP](docs/offline-kit.md). Its tools accept external signatures and prepare a transaction for separate checking and submission.
 

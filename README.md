@@ -57,9 +57,19 @@ The local signer stops after a single submission attempt. If the reply is missin
 
 Use this two-file release for a supported covenant kit. The [Logic and Co-sign ZIP](docs/offline-kit.md#verify-before-opening) uses a separate manifest. Keep each release in a clean directory.
 
-1. On the [cold recovery page](https://covex.studio/tools/cold-recovery/), choose **Save the file**. Save the **family project companion** beside it. Keep the names `covex-cold-recovery.html` and `family-project.js`.
-2. Get the [signer SHA256SUMS](releases/cold-20261220/SHA256SUMS?raw=true) from an independently trusted revision of this repository. A checksum downloaded alongside untrusted files cannot establish their origin.
-3. Run a verification command below. After both files pass, disconnect from the network and open the HTML directly in a new tab. Check that the address starts with `file:` and the page shows **Local signer ready**.
+[Download the signer ZIP](https://covex.studio/tools/cold-recovery/20261220/covex-signer-20261220.zip)&emsp;[Archive checksum](releases/cold-20261220/covex-signer-20261220.zip.sha256)&emsp;[File checksums](releases/cold-20261220/SHA256SUMS)
+
+Get the expected checksums from a revision you already trust. In the download directory, verify the archive before extracting it into a new directory.
+
+```sh
+sha256sum -c covex-signer-20261220.zip.sha256
+unzip covex-signer-20261220.zip -d signer
+(cd signer && sha256sum -c SHA256SUMS)
+```
+
+Alternatively, choose **Save the file** and **Project reader** on the [cold recovery page](https://covex.studio/tools/cold-recovery/). Keep `covex-cold-recovery.html` and `family-project.js` together. For either download, compare both files with the independently trusted file checksums. A manifest inside a ZIP cannot establish its origin.
+
+After both files pass, disconnect from the network and open the HTML directly in a new tab. Check that the address starts with `file:` and the page shows **Local signer ready**.
 
 **Open the tool** on the website allows public inspection. Use the verified local copy for private data. **In-app recovery** opens the connected website. The dated signer displays imported labels as text and requires a fresh parse after a kit changes. Recheck all inputs after replacing a kit.
 
@@ -70,7 +80,7 @@ The same commands apply to both standalone releases. Match the directory to its 
 | Release | HTML and adjacent script | Expected hashes |
 | --- | --- | --- |
 | December 20 | [Save both files](https://covex.studio/tools/cold-recovery/) or [build locally](#reproduce-the-files) | [Signer checksums](releases/cold-20261220/SHA256SUMS) |
-| Historical | [Original signer](covex-cold-recovery.html?raw=true) and [companion](family-project.js?raw=true) | [Original checksums](SHA256SUMS) |
+| Historical | [Original signer](covex-cold-recovery.html?raw=true) and [Project reader](family-project.js?raw=true) | [Original checksums](SHA256SUMS) |
 
 Run **one** verification command from that directory. Both files must pass. If either is missing or differs, stop before opening the tool. Obtain a matching pair from a known revision.
 
