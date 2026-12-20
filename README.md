@@ -53,6 +53,8 @@ Publishing an event makes its interface public. Keep your recovery records priva
 
 ## Verify the December 20 signer
 
+The local signer stops after a single submission attempt. If the reply is missing or the ID differs, check the transaction ID and original outpoint on the selected network before doing anything else. Reloading clears the local guard. Keep the signed file private and never resubmit to test whether a transaction arrived.
+
 Use this two-file release for a supported covenant kit. The [Logic and Co-sign ZIP](docs/offline-kit.md#verify-before-opening) uses a separate manifest. Keep each release in a clean directory.
 
 1. On the [cold recovery page](https://covex.studio/tools/cold-recovery/), choose **Save the file**. Save the **family project companion** beside it. Keep the names `covex-cold-recovery.html` and `family-project.js`.
