@@ -4,7 +4,7 @@ First [identify your file](../README.md#which-file-do-you-have). A public source
 
 For each funded coin, keep the network, transaction ID, output index, amount, script, spending conditions and recovery instructions together. A successor transaction can change the live outpoint and the required witness. Update the record when the state changes. Store sensitive material separately.
 
-[Verify both files](../README.md#verify-the-december-20-signer) · [Open the download page](https://covexstudio.github.io/covex-recovery/) · [Builder source](https://github.com/CovexStudio/Covex/tree/main/frontend/tools/cold-recovery)
+[Verify both files](../README.md#verify-the-december-20-signer)&emsp;[Open the download page](https://covexstudio.github.io/covex-recovery/)&emsp;[Builder source](https://github.com/CovexStudio/Covex/tree/main/frontend/tools/cold-recovery)
 
 <picture>
   <source media="(max-width: 720px)" srcset="../assets/guide/ecosystem-mobile.svg">
@@ -15,10 +15,13 @@ For a public Logic Studio v1 project or a mainnet Co-sign v1 request, [verify th
 
 ## What to keep
 
-- A trusted revision of the HTML, the matching [companion script](../family-project.js) and an independently retained [checksum manifest](../releases/cold-20261220/SHA256SUMS).
-- The recovery kit JSON for each covenant you depend on. Retain the original script, network, branch rules and any updated state needed to identify the current output.
-- A separate, protected backup of the wallet credentials you control. Do not include wallet secrets in a project file, issue, screenshot or support message.
-- The requirements for each branch. Record who must supply an outcome, preimage or co-signature and whether an independent refund actually exists.
+A trusted revision of the HTML, the matching [companion script](../family-project.js) and an independently retained [checksum manifest](../releases/cold-20261220/SHA256SUMS).
+
+The recovery kit JSON for each covenant you depend on. Retain the original script, network, branch rules and any updated state needed to identify the current output.
+
+A separate, protected backup of the wallet credentials you control. Do not include wallet secrets in a project file, issue, screenshot or support message.
+
+The requirements for each branch. Record who must supply an outcome, preimage or co-signature and whether an independent refund actually exists.
 
 A family project file lists contracts. It cannot authorize spending. A recovery kit describes a specific covenant. A wallet recovery phrase restores a wallet. These items serve different purposes.
 
@@ -58,4 +61,4 @@ For software testing, use disposable fixtures only. The [source checks](../READM
 
 **Outpoint** means the transaction ID and output index together. **Sompi** are integer currency units, with 100,000,000 per KAS. A **preimage** is a value whose hash matches the contract's commitment. A **witness** supplies data required by an input. **wRPC** is a network interface to a Kaspa node.
 
-[Contributing](../CONTRIBUTING.md) · [MIT license](../LICENSE)
+[Contributing](../CONTRIBUTING.md)&emsp;[MIT license](../LICENSE)

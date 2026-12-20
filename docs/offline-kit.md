@@ -1,6 +1,6 @@
 # Check your offline recovery tools
 
-**[Download the December 20 ZIP](../releases/20261220/covex-recovery-20261220.zip?raw=true)** · [Reference checksums](../releases/20261220/SHA256SUMS) · [Verification script](../scripts/verify-kit.mjs)
+**[Download the December 20 ZIP](../releases/20261220/covex-recovery-20261220.zip?raw=true)**&emsp;[Reference checksums](../releases/20261220/SHA256SUMS)&emsp;[Verification script](../scripts/verify-kit.mjs)
 
 This kit is for people with a Logic Studio project or a Co-sign request. If you have a covenant recovery kit instead, keep the [standalone signer and companion](../README.md#verify-the-december-20-signer) together. The files are different.
 

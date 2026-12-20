@@ -3,7 +3,7 @@
   <img src="assets/guide/hero.svg" alt="Covex cold recovery. Check the files. Keep your kit." width="1200">
 </picture>
 
-**[Logic and Co-sign ZIP](releases/20261220/covex-recovery-20261220.zip?raw=true)** · [Verify the ZIP](docs/offline-kit.md) · **[December 20 signer](#verify-the-december-20-signer)** · [Earlier files](#save-and-verify) · [Recovery guide](docs/index.md)
+**[Logic and Co-sign ZIP](releases/20261220/covex-recovery-20261220.zip?raw=true)**&emsp;[Verify the ZIP](docs/offline-kit.md)&emsp;**[December 20 signer](#verify-the-december-20-signer)**&emsp;[Earlier files](#save-and-verify)&emsp;[Recovery guide](docs/index.md)
 
 # Covex Recovery
 
@@ -26,7 +26,7 @@ The [December 20 ZIP](docs/offline-kit.md) supports Co-sign requests with fee in
 
 The two offline ZIP tools accept public data and external signatures. They cannot discover coins, sign with a private key or submit a transaction. The standalone signer below has a separate verification process.
 
-A public record can preserve a redeem script, output reference and public state. Verify the current coin independently. Keep any [wallet approvals](https://github.com/CovexStudio/Covex-Wallet#before-you-approve), preimages and private recovery material separate. An old kit containing a secret must stay offline. A successful import cannot establish that a spending path remains available.
+A public record can preserve a redeem script, output reference and public state. Verify the current coin independently. Match its transaction ID, output index, amount, network and locking script before preparing a spend. If any field differs, stop and locate the current output before signing. Keep any [wallet approvals](https://github.com/CovexStudio/Covex-Wallet#before-you-approve), preimages and private recovery material separate. An old kit containing a secret must stay offline. A successful import cannot establish that a spending path remains available.
 
 ### Check the current output
 
@@ -161,4 +161,4 @@ sha256sum --check ../../../../../../covex-recovery/releases/cold-20261220/SHA256
 
 Use a matching Covex source revision. If the build differs, review the source and artifact history before using it. See [recovery requirements and troubleshooting](docs/index.md).
 
-[Covex](https://github.com/CovexStudio/Covex) · [Covex Wallet](https://github.com/CovexStudio/Covex-Wallet) · [Contributing](CONTRIBUTING.md) · [MIT license](LICENSE)
+[Covex](https://github.com/CovexStudio/Covex)&emsp;[Covex Wallet](https://github.com/CovexStudio/Covex-Wallet)&emsp;[Contributing](CONTRIBUTING.md)&emsp;[MIT license](LICENSE)
