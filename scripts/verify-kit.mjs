@@ -3,15 +3,23 @@ import { createHash } from 'node:crypto';
 import { readFile, lstat } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
-const release = resolve(import.meta.dirname, '../releases/20261219');
-const files = ['covex-recovery-20261219.zip', 'README.txt', 'project-recovery.html', 'partial-recovery.html'];
+const versions = ['20261219', '20261219-r2'];
+const args = process.argv.slice(2);
+let version = versions.at(-1);
+if (args[0] === '--release') {
+  args.shift();
+  version = args.shift();
+  if (!versions.includes(version)) throw Error('Supported kit releases are '+versions.join(', ')+'.');
+}
+const release = resolve(import.meta.dirname, '../releases',version);
+const files = ['covex-recovery-'+version+'.zip', 'README.txt', 'project-recovery.html', 'partial-recovery.html'];
 const lines = (await readFile(resolve(release, 'SHA256SUMS'),'utf8')).trimEnd().split(/\r?\n/);
 if (lines.length !== files.length || !lines.every((line, i) =>
   /^[0-9a-f]{64}  /.test(line) && line.slice(66) === files[i])) {
   throw Error('Invalid release manifest. Check the trusted repository revision.');
 }
-const [archive, directory, ...extra] = process.argv.slice(2);
-if (extra.length) throw Error('Use node scripts/verify-kit.mjs [archive.zip] [extracted-folder]');
+const [archive, directory, ...extra] = args;
+if (extra.length) throw Error('Use node scripts/verify-kit.mjs [--release version] [archive.zip] [extracted-folder]');
 async function verify(file, i) {
   const stat = await lstat(file);
   if (!stat.isFile() || stat.size > 2_000_000) throw Error('Expected a regular release file for '+files[i]);
