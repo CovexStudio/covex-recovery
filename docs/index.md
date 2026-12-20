@@ -15,7 +15,7 @@ For a public Logic Studio v1 project or a mainnet Co-sign v1 request, [verify th
 
 ## What to keep
 
-A trusted revision of the HTML, the matching [Project reader](../family-project.js) and an independently retained [checksum manifest](../releases/cold-20261220/SHA256SUMS).
+A trusted revision of the HTML, the matching [Project reader](../family-project.js) and an independently retained [checksum manifest](../releases/cold-20261220-r2/SHA256SUMS).
 
 The recovery kit JSON for each covenant you depend on. Retain the original script, network, branch rules and any updated state needed to identify the current output.
 

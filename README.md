@@ -55,15 +55,15 @@ Publishing an event makes its interface public. Keep your recovery records priva
 
 The local signer stops after a single submission attempt. If the reply is missing or the ID differs, check the transaction ID and original outpoint on the selected network before doing anything else. Reloading clears the local guard. Keep the signed file private and never resubmit to test whether a transaction arrived.
 
-Use this two-file release for a supported covenant kit. The [Logic and Co-sign ZIP](docs/offline-kit.md#verify-before-opening) uses a separate manifest. Keep each release in a clean directory.
+Use revision 2 for a supported covenant kit. The heading reads **Cold recovery**. Verify the files by digest even if the heading looks right. The [Logic and Co-sign ZIP](docs/offline-kit.md#verify-before-opening) uses a separate manifest. Keep each release in a clean directory.
 
-[Download the signer ZIP](https://covex.studio/tools/cold-recovery/20261220/covex-signer-20261220.zip)&emsp;[Archive checksum](releases/cold-20261220/covex-signer-20261220.zip.sha256)&emsp;[File checksums](releases/cold-20261220/SHA256SUMS)
+[Download the signer ZIP](https://covex.studio/tools/cold-recovery/20261220-r2/covex-signer-20261220-r2.zip)&emsp;[Archive checksum](releases/cold-20261220-r2/covex-signer-20261220-r2.zip.sha256)&emsp;[File checksums](releases/cold-20261220-r2/SHA256SUMS)
 
 Get the expected checksums from a revision you already trust. In the download directory, verify the archive before extracting it into a new directory.
 
 ```sh
-sha256sum -c covex-signer-20261220.zip.sha256
-unzip covex-signer-20261220.zip -d signer
+sha256sum -c covex-signer-20261220-r2.zip.sha256
+unzip covex-signer-20261220-r2.zip -d signer
 (cd signer && sha256sum -c SHA256SUMS)
 ```
 
@@ -75,11 +75,12 @@ After both files pass, disconnect from the network and open the HTML directly in
 
 ## Save and verify
 
-The same commands apply to both standalone releases. Match the directory to its own manifest. Keep the original copies for historical verification and use the December 20 signer for new imports.
+The same commands apply to all three standalone releases. Match the directory to its own manifest. Keep the original copies for historical verification and use the December 20 signer for new imports.
 
 | Release | HTML and adjacent script | Expected hashes |
 | --- | --- | --- |
-| December 20 | [Save both files](https://covex.studio/tools/cold-recovery/) or [build locally](#reproduce-the-files) | [Signer checksums](releases/cold-20261220/SHA256SUMS) |
+| December 20, first edition | [Previous ZIP](https://covex.studio/tools/cold-recovery/20261220/covex-signer-20261220.zip) | [Previous manifest](releases/cold-20261220/SHA256SUMS) |
+| December 20, revision 2 | [Save both files](https://covex.studio/tools/cold-recovery/) or [build locally](#reproduce-the-files) | [Signer checksums](releases/cold-20261220-r2/SHA256SUMS) |
 | Historical | [Original signer](covex-cold-recovery.html?raw=true) and [Project reader](family-project.js?raw=true) | [Original checksums](SHA256SUMS) |
 
 Run **one** verification command from that directory. Both files must pass. If either is missing or differs, stop before opening the tool. Obtain a matching pair from a known revision.
@@ -130,7 +131,7 @@ foreach ($file in 'covex-cold-recovery.html', 'family-project.js') {
   <a href="assets/guide/export.jpg"><img src="assets/guide/export.jpg" width="31%" alt="Inactive build, broadcast and export controls before any kit is supplied"></a>
 </p>
 
-*The December 20 download page and the empty dated signer rendered locally with network access blocked. No recovery kit, keys or signed transaction were used.*
+*The download page and empty signer rendered locally with network access blocked. No recovery kit, keys or signed transaction were used.*
 
 ## What requires a network
 
@@ -150,10 +151,10 @@ For an offline workflow, keep the signing device disconnected and use a separate
 
 ```sh
 node Covex/frontend/tools/cold-recovery/from-archive.mjs covex-recovery cold-verified
-(cd cold-verified && sha256sum --check ../covex-recovery/releases/cold-20261220/SHA256SUMS)
+(cd cold-verified && sha256sum --check ../covex-recovery/releases/cold-20261220-r2/SHA256SUMS)
 ```
 
-For the Logic and Co-sign tools, follow the [ZIP build instructions](docs/offline-kit.md#reproduce-the-archive). For both standalone signers, the [builder](https://github.com/CovexStudio/Covex/tree/main/frontend/tools/cold-recovery) lives in Covex. With sibling checkouts of both projects and Node.js 22, run the following from the directory containing them.
+For the Logic and Co-sign tools, follow the [ZIP build instructions](docs/offline-kit.md#reproduce-the-archive). For all three standalone signers, the [builder](https://github.com/CovexStudio/Covex/tree/main/frontend/tools/cold-recovery) lives in Covex. With sibling checkouts of both projects and Node.js 22, run the following from the directory containing them.
 
 ```sh
 cd Covex/frontend
@@ -165,8 +166,8 @@ npm run check:cold-tool-satisfier
 npm run check:cold-tool-wasm-glue
 cd public/tools/cold-recovery
 sha256sum --check ../../../../../covex-recovery/SHA256SUMS
-cd 20261220
-sha256sum --check ../../../../../../covex-recovery/releases/cold-20261220/SHA256SUMS
+cd 20261220-r2
+sha256sum --check ../../../../../../covex-recovery/releases/cold-20261220-r2/SHA256SUMS
 ```
 
 Use a matching Covex source revision. If the build differs, review the source and artifact history before using it. See [recovery requirements and troubleshooting](docs/index.md).
