@@ -2,7 +2,15 @@
 
 Use synthetic examples. Never include a real recovery kit, wallet words, private key, preimage or signed transaction in a public report. Describe the affected covenant kind, branch, expected result and the exact offline step that failed.
 
+## Responsible disclosure
+
+For a suspected vulnerability, contact the maintainers privately before publishing a reproduction. If a private reporting channel is unavailable, request one without describing the issue publicly. Include only the tool revision, affected workflow and minimal synthetic inputs.
+
 ## Code changes
+
+For the dated ZIP, use the [reproduction guide](docs/offline-kit.md#reproduce-the-archive). Preserve old manifests and release directories when preparing a new release. Keep private-key entry and network submission out of the Logic and Co-sign tools.
+
+For the original signer and companion, follow these steps.
 
 1. Change the [upstream builder](https://github.com/CovexStudio/Covex/tree/main/frontend/tools/cold-recovery) and corresponding tests. The distributed HTML contains generated code and an embedded binary.
 2. Run the [reproduction commands](README.md#reproduce-the-files) using a clean source checkout. Add a positive case and a refusal case for any changed branch.

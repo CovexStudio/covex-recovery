@@ -1,9 +1,10 @@
-# About Covex recovery
+# About Covex Recovery
 
-Covex recovery is one HTML file, plus the small script that sits beside it. It exists so a person who locked KAS in a Covex covenant can still build the spend if covex.studio and wallet.covex.studio are both unreachable.
+Covex Recovery helps you exercise an existing spending right when the event interface is unavailable. The original covenant determines who may spend, what evidence they need and where funds may go.
 
-Covex does not custody the coin. The backend is written to refuse to start if it is given a signing key. Nobody at Covex can move the funds, co-sign them, or freeze them. The chain can. This file is how you talk to the chain without the website.
+- For a covenant kit or family project, [verify the original signer and companion](README.md#save-and-verify). Check the specific branch before using the signer offline.
+- For a public Logic Studio v1 project or mainnet Co-sign v1 request, [verify the dated ZIP](docs/offline-kit.md). Its tools accept external signatures and prepare a transaction for separate checking and submission.
 
-Keep the file, and `family-project.js`, before you need them. Check the SHA-256 in [README.md](README.md). Type a key only into a file whose digest matches.
+Keep the current outpoint and its spending requirements up to date. A saved project cannot prove an output is still available, restore a lost wallet or supply a missing approval.
 
-The rest of the product is [Covex](https://github.com/CovexStudio/Covex) and [Covex Wallet](https://github.com/CovexStudio/Covex-Wallet). The script stays on the coin. This file is how you build the spend without the website.
+[Covex](https://github.com/CovexStudio/Covex) · [Covex Wallet](https://github.com/CovexStudio/Covex-Wallet) · [Recovery guide](docs/index.md)
