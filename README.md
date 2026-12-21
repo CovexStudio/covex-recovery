@@ -3,7 +3,7 @@
   <img src="assets/guide/hero.svg" alt="Covex cold recovery. Check the files. Keep your kit." width="1200">
 </picture>
 
-**[Logic and Co-sign ZIP](releases/20261220/covex-recovery-20261220.zip?raw=true)**&emsp;[Verify the ZIP](docs/offline-kit.md)&emsp;**[December 20 signer](#verify-the-december-20-signer)**&emsp;[Earlier files](#save-and-verify)&emsp;[Recovery guide](docs/index.md)
+**[Logic and Co-sign ZIP](releases/20261221/covex-recovery-20261221.zip?raw=true)**&emsp;[Verify the ZIP](docs/offline-kit.md)&emsp;**[December 20 signer](#verify-the-december-20-signer)**&emsp;[Earlier files](#save-and-verify)&emsp;[Recovery guide](docs/index.md)
 
 # Covex Recovery
 
@@ -13,13 +13,13 @@ Prepare a spend for a supported Kaspa covenant without opening Studio. Choose th
 
 ## Which file do you have?
 
-The [December 20 ZIP](docs/offline-kit.md) supports Co-sign requests with fee inputs between covenant inputs. For a transaction with a public payload, keep an independent copy of the exact payload bytes. [Earlier releases](docs/offline-kit.md#previous-releases) have their own checksums.
+The [December 21 ZIP](docs/offline-kit.md) supports Co-sign requests with fee inputs between covenant inputs. For a transaction with a public payload, keep an independent copy of the exact payload bytes. [Earlier releases](docs/offline-kit.md#previous-releases) have their own checksums.
 
 | What you saved | Your next step |
 | --- | --- |
 | A covenant recovery kit | [Verify the two files](#verify-the-december-20-signer) and open the HTML offline. Check which spending path the kit supports. |
 | A public Logic Studio v1 project | [Verify the offline ZIP](docs/offline-kit.md) and open `project-recovery.html`. [Earlier single-file release](docs/project-recovery.md) |
-| A Co-sign v1 transaction | [Save the offline ZIP](releases/20261220/covex-recovery-20261220.zip?raw=true) and [verify it](docs/offline-kit.md). Open `partial-recovery.html` with independent input records. |
+| A Co-sign v1 transaction | [Save the offline ZIP](releases/20261221/covex-recovery-20261221.zip?raw=true) and [verify it](docs/offline-kit.md). Open `partial-recovery.html` with independent input records. |
 | A published application ZIP | [Inspect the archive](https://github.com/CovexStudio/Covex/blob/main/docs/event-inspection.md#check-an-application-archive). Its `project.json` describes a publication. Keep the recovery kit separately. |
 | A `covex.spend.v1` public record | [Check its fields and lock](https://github.com/CovexStudio/Covex/blob/main/docs/external-projects.md) or inspect it in [Build → Spend](https://covex.studio/build?mode=spend). The ZIP tools still need their original Logic or Co-sign input. |
 | Only the event link | Save the rules, redeem script and outpoint while they are available. Confirm what signatures and other evidence the spend requires. |
