@@ -3,7 +3,7 @@
   <img src="assets/guide/hero.svg" alt="Covex cold recovery. Check the files. Keep your kit." width="1200">
 </picture>
 
-**[Logic and Co-sign ZIP](releases/20261227/covex-recovery-20261227.zip?raw=true)**&emsp;[Verify the ZIP](docs/offline-kit.md)&emsp;**[December 20 signer](#verify-the-december-20-signer)**&emsp;[Earlier files](#save-and-verify)&emsp;[Recovery guide](docs/index.md)
+**[Logic and Co-sign ZIP](releases/20261227-r2/covex-recovery-20261227-r2.zip?raw=true)**&emsp;[Verify the ZIP](docs/offline-kit.md)&emsp;**[December 20 signer](#verify-the-december-20-signer)**&emsp;[Earlier files](#save-and-verify)&emsp;[Recovery guide](docs/index.md)
 
 # Covex Recovery
 
@@ -23,13 +23,13 @@ Prepare a spend for a supported Kaspa covenant without opening Studio. Choose th
 
 A [Studio design export](https://github.com/CovexStudio/Covex/blob/development/astra-ultra/docs/showcase/README.md) restores an editable page. To prepare a spend, keep the separate script, output reference and path-specific evidence required by your recovery tool.
 
-The [December 27 ZIP](docs/offline-kit.md) requires [fresh coin records](docs/offline-kit.md#obtain-a-coin-record) for both Logic and Co-sign. Each check expires after 15 minutes. Co-sign supports fee inputs between covenant inputs. For a transaction with a public payload, keep an independent copy of the exact payload bytes. The [December 26 archive](releases/20261226/covex-recovery-20261226.zip?raw=true) and [earlier versions](docs/offline-kit.md#previous-releases) have different checks and limitations.
+The [December 27 revision 2 ZIP](docs/offline-kit.md) requires [fresh coin records](docs/offline-kit.md#obtain-a-coin-record) for both Logic and Co-sign. Each check expires after 15 minutes. Co-sign supports fee inputs between covenant inputs. For a transaction with a public payload, keep an independent copy of the exact payload bytes. See the [earlier versions](docs/offline-kit.md#previous-releases) for their checksums and limitations.
 
 | What you saved | Your next step |
 | --- | --- |
 | A covenant recovery kit | [Verify the two files](#verify-the-december-20-signer) and open the HTML offline. Check which spending path the kit supports. |
 | A public Logic Studio v1 project | [Verify the offline ZIP](docs/offline-kit.md) and open `project-recovery.html`. [Earlier single-file release](docs/project-recovery.md) |
-| A Co-sign v1 transaction | [Save the offline ZIP](releases/20261227/covex-recovery-20261227.zip?raw=true) and [verify it](docs/offline-kit.md). Open `partial-recovery.html` with independent input records. |
+| A Co-sign v1 transaction | [Save the offline ZIP](releases/20261227-r2/covex-recovery-20261227-r2.zip?raw=true) and [verify it](docs/offline-kit.md). Open `partial-recovery.html` with independent input records. |
 | A published application ZIP | [Inspect the archive](https://github.com/CovexStudio/Covex/blob/main/docs/event-inspection.md#check-an-application-archive). Its `project.json` describes a publication. Keep the recovery kit separately. |
 | A `covex.spend.v1` public record | [Check its fields and lock](https://github.com/CovexStudio/Covex/blob/main/docs/external-projects.md) or inspect it in [Build → Spend](https://covex.studio/build?mode=spend). The ZIP tools still need their original Logic or Co-sign input. |
 | Only the event link | Save the rules, redeem script and outpoint while they are available. Confirm what signatures and other evidence the spend requires. |
