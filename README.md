@@ -3,7 +3,7 @@
   <img src="assets/guide/hero.svg" alt="Covex cold recovery. Check the files. Keep your kit." width="1200">
 </picture>
 
-**[Logic and Co-sign ZIP](releases/20261221/covex-recovery-20261221.zip?raw=true)**&emsp;[Verify the ZIP](docs/offline-kit.md)&emsp;**[December 20 signer](#verify-the-december-20-signer)**&emsp;[Earlier files](#save-and-verify)&emsp;[Recovery guide](docs/index.md)
+**[Logic and Co-sign ZIP](releases/20261227-r2/covex-recovery-20261227-r2.zip?raw=true)**&emsp;[Verify the ZIP](docs/offline-kit.md)&emsp;**[December 20 signer](#verify-the-december-20-signer)**&emsp;[Earlier files](#save-and-verify)&emsp;[Recovery guide](docs/index.md)
 
 # Covex Recovery
 
@@ -11,15 +11,24 @@ Prepare a spend for a supported Kaspa covenant without opening Studio. Choose th
 
 **This tool cannot recover a lost wallet, replace a missing signature or override a lock.** Check your kit's claimability and save any required evidence before you need it.
 
+<p align="center">
+  <a href="assets/guide/kit.jpg"><img src="assets/guide/kit.jpg" width="39%" alt="Local signer showing the kit import and claimability panels"></a>
+  <a href="assets/guide/export.jpg"><img src="assets/guide/export.jpg" width="56%" alt="Inactive build, broadcast and export controls before any kit is supplied"></a>
+</p>
+
+*Two views of the standalone signer, opened offline without a kit or private keys. Select either image to enlarge it.*
+
 ## Which file do you have?
 
-The [December 21 ZIP](docs/offline-kit.md) supports Co-sign requests with fee inputs between covenant inputs. For a transaction with a public payload, keep an independent copy of the exact payload bytes. [Earlier releases](docs/offline-kit.md#previous-releases) have their own checksums.
+A Studio design export restores an editable page. The [Nightwalk example](https://github.com/CovexStudio/Covex/blob/e3b43320535defb2625fdff662ff4d5352486d26/docs/showcase/README.md) shows what that file contains. To prepare a spend, keep the script, output reference and evidence for the spending path separately.
+
+The [December 27 revision 2 ZIP](docs/offline-kit.md) requires a [fresh coin record](docs/offline-kit.md#obtain-a-coin-record) for both Logic and Co-sign. Include every input, even the coins used to pay fees. The record expires 15 minutes after the lookup begins. Co-sign preserves fee inputs between covenant inputs. If the transaction has a public payload, keep an independent copy of its exact bytes. See [earlier versions](docs/offline-kit.md#previous-releases) for their checksums and limitations.
 
 | What you saved | Your next step |
 | --- | --- |
 | A covenant recovery kit | [Verify the two files](#verify-the-december-20-signer) and open the HTML offline. Check which spending path the kit supports. |
 | A public Logic Studio v1 project | [Verify the offline ZIP](docs/offline-kit.md) and open `project-recovery.html`. [Earlier single-file release](docs/project-recovery.md) |
-| A Co-sign v1 transaction | [Save the offline ZIP](releases/20261221/covex-recovery-20261221.zip?raw=true) and [verify it](docs/offline-kit.md). Open `partial-recovery.html` with independent input records. |
+| A Co-sign v1 transaction | [Save the offline ZIP](releases/20261227-r2/covex-recovery-20261227-r2.zip?raw=true) and [verify it](docs/offline-kit.md). Open `partial-recovery.html` with independent input records. |
 | A published application ZIP | [Inspect the archive](https://github.com/CovexStudio/Covex/blob/main/docs/event-inspection.md#check-an-application-archive). Its `project.json` describes a publication. Keep the recovery kit separately. |
 | A `covex.spend.v1` public record | [Check its fields and lock](https://github.com/CovexStudio/Covex/blob/main/docs/external-projects.md) or inspect it in [Build → Spend](https://covex.studio/build?mode=spend). The ZIP tools still need their original Logic or Co-sign input. |
 | Only the event link | Save the rules, redeem script and outpoint while they are available. Confirm what signatures and other evidence the spend requires. |
@@ -45,7 +54,7 @@ A matching output can still be locked. Verify its exact amount, covenant binding
 
 ### When to save your records
 
-**Build → Compile → Test → Fund → Studio → Design → Publish**
+**Before funding**, you can design and export a page locally without connecting a wallet. Keep that editable copy separate from the recovery records for the funded output.
 
 In [Build](https://covex.studio/build), save the source, constructor values, compiled script and eligible spending paths before funding. Keep the network, transaction ID, output index and exact amount once available. A node can accept the funding transaction while confirmation is pending. Recheck the live output, its binding and any required maturity before attempting a spend. Track each successor output separately.
 
@@ -59,13 +68,15 @@ Use revision 2 for a supported covenant kit. The heading reads **Cold recovery**
 
 [Download the signer ZIP](https://covex.studio/tools/cold-recovery/20261220-r2/covex-signer-20261220-r2.zip)&emsp;[Archive checksum](releases/cold-20261220-r2/covex-signer-20261220-r2.zip.sha256)&emsp;[File checksums](releases/cold-20261220-r2/SHA256SUMS)
 
-Get the expected checksums from a revision you already trust. In the download directory, verify the archive before extracting it into a new directory.
+Save the ZIP, the archive checksum and the separate `SHA256SUMS` file in the same directory. Get both checksum files from a revision you already trust. From that directory on Linux, verify the ZIP before extracting it and check the contents against the separate manifest.
 
 ```sh
-sha256sum -c covex-signer-20261220-r2.zip.sha256
-unzip covex-signer-20261220-r2.zip -d signer
-(cd signer && sha256sum -c SHA256SUMS)
+sha256sum -c covex-signer-20261220-r2.zip.sha256 &&
+unzip covex-signer-20261220-r2.zip -d signer &&
+(cd signer && sha256sum -c ../SHA256SUMS)
 ```
+
+Stop if any check fails. Extract into a new directory each time.
 
 Alternatively, choose **Save the file** and **Project reader** on the [cold recovery page](https://covex.studio/tools/cold-recovery/). Keep `covex-cold-recovery.html` and `family-project.js` together. For either download, compare both files with the independently trusted file checksums. A manifest inside a ZIP cannot establish its origin.
 
@@ -75,7 +86,7 @@ After both files pass, disconnect from the network and open the HTML directly in
 
 ## Save and verify
 
-The same commands apply to all three standalone releases. Match the directory to its own manifest. Keep the original copies for historical verification and use the December 20 signer for new imports.
+The same commands apply to all three standalone releases. Match the directory to its own manifest. Keep the original copies for historical verification and use December 20 revision 2 for new imports.
 
 | Release | HTML and adjacent script | Expected hashes |
 | --- | --- | --- |
@@ -125,14 +136,6 @@ foreach ($file in 'covex-cold-recovery.html', 'family-project.js') {
 4. **Build and sign (local)** prepares a transaction on the device. **Export signed-tx JSON** lets you transfer it for separate submission. Keep it private. Anyone holding a complete signed transaction can submit it, and its witness may reveal a preimage.
 5. Check the transaction ID and the resulting output on Kaspa. If submission status is unclear, look it up before trying again.
 
-<p align="center">
-  <a href="assets/guide/files.jpg"><img src="assets/guide/files.jpg" width="31%" alt="Recovery download page with separate ZIP and local signer checksums"></a>
-  <a href="assets/guide/kit.jpg"><img src="assets/guide/kit.jpg" width="31%" alt="Empty local recovery tool showing the kit import and claimability panels"></a>
-  <a href="assets/guide/export.jpg"><img src="assets/guide/export.jpg" width="31%" alt="Inactive build, broadcast and export controls before any kit is supplied"></a>
-</p>
-
-*The download page and empty signer rendered locally with network access blocked. No recovery kit, keys or signed transaction were used.*
-
 ## What requires a network
 
 | Operation | Connection |
@@ -146,6 +149,8 @@ foreach ($file in 'covex-cold-recovery.html', 'family-project.js') {
 For an offline workflow, keep the signing device disconnected and use a separate trusted device for chain data and submission. A matching checksum establishes file integrity against the chosen manifest. It cannot establish that the selected output is unspent, the destination is correct or the script accepts the witness.
 
 ## Reproduce the files
+
+With Node.js 22, run `node --test scripts/verify-downloads.test.mjs` from this repository to compare the download page, this guide and the default ZIP verifier. This offline check does not open either recovery tool.
 
 **Offline option with no package installation.** Keep trusted checkouts of Covex and this repository side by side. From their parent directory with Node.js 22, rebuild the dated pair from the historical files. The [converter](https://github.com/CovexStudio/Covex/blob/main/frontend/tools/cold-recovery/from-archive.mjs) checks both versions against pinned hashes. Use a new directory.
 
@@ -166,6 +171,7 @@ npm run check:cold-tool-satisfier
 npm run check:cold-tool-wasm-glue
 cd public/tools/cold-recovery
 sha256sum --check ../../../../../covex-recovery/SHA256SUMS
+(cd 20261220 && sha256sum --check ../../../../../../covex-recovery/releases/cold-20261220/SHA256SUMS)
 cd 20261220-r2
 sha256sum --check ../../../../../../covex-recovery/releases/cold-20261220-r2/SHA256SUMS
 ```

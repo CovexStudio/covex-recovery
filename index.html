@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="referrer" content="no-referrer" />
-<title>Covex recovery</title>
+<title>Covex Recovery</title>
 <meta name="description" content="Choose and verify the offline recovery tool for a saved covenant kit, public Logic project or Co-sign request." />
 <style>
   :root { --bg:#05070a; --panel:#0b0f14; --text:#f5f5f7; --muted:rgba(245,245,247,0.68); --accent:#49eacb; }
@@ -12,7 +12,6 @@
   html, body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 Inter, system-ui, -apple-system, Segoe UI, sans-serif; }
   a { color: var(--accent); }
   .wrap { max-width: 760px; margin: 0 auto; padding: 48px 20px 88px; }
-  * { box-sizing: border-box; }
   a:focus-visible { outline: 3px solid var(--text); outline-offset: 4px; }
   .card a { overflow-wrap: anywhere; }
   .kicker { margin: 0 0 12px; color: var(--accent); font-size: 12px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; }
@@ -47,12 +46,13 @@
 
     <section class="card">
       <h2>Logic project or Co-sign request</h2>
-      <p>Use the Logic tool for public projects and the Co-sign tool for supported mainnet requests. The 21 December kit preserves mixed input order and checks public payloads against independent records. Both tools assemble external signatures without submitting.</p>
-      <a class="cta" href="releases/20261221/covex-recovery-20261221.zip" download>Save recovery ZIP</a>
-      <a class="cta secondary" href="releases/20261221/SHA256SUMS" download>Save ZIP checksums</a>
+      <p>Use the December 27 revision 2 ZIP for a public Logic Studio v1 project or a mainnet Co-sign v1 request. Both tools assemble external signatures without submitting a transaction.</p>
+      <p>Supply an independent record of every unspent input, including coins used to pay fees. The record expires 15 minutes after the lookup begins.</p>
+      <a class="cta" href="releases/20261227-r2/covex-recovery-20261227-r2.zip" download>Save recovery ZIP</a>
+      <a class="cta secondary" href="releases/20261227-r2/SHA256SUMS" download>Save ZIP checksums</a>
       <div class="links">
-        <a href="https://github.com/CovexStudio/covex-recovery/blob/main/docs/offline-kit.md" rel="noreferrer">Verify and extract</a>
-        <a href="https://github.com/CovexStudio/covex-recovery/blob/main/docs/offline-kit.md#previous-release" rel="noreferrer">Earlier ZIPs</a>
+        <a href="https://github.com/CovexStudio/covex-recovery/blob/574dd409c805a16e187b593ca052d8a52cca18d8/docs/offline-kit.md#verify-before-opening" rel="noreferrer">Verify and extract</a>
+        <a href="https://github.com/CovexStudio/covex-recovery/blob/574dd409c805a16e187b593ca052d8a52cca18d8/docs/offline-kit.md#previous-releases" rel="noreferrer">Earlier ZIPs</a>
         <a href="https://github.com/CovexStudio/covex-recovery/blob/main/docs/project-recovery.md" rel="noreferrer">Earlier standalone tool</a>
       </div>
     </section>
