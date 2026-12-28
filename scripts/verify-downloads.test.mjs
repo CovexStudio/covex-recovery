@@ -44,6 +44,13 @@ test('The guide and README link directly to the verified release', () => {
   assert.ok(guide.includes(read(folder + 'SHA256SUMS').slice(0, 64)));
 });
 
+test('Co-sign documentation stays on the observation format accepted by this archive', () => {
+  const target = guide.match(/\[the file exchange guide\]\(([^)]+)\)/)?.[1];
+  assert.equal(target, 'https://github.com/CovexStudio/Covex/blob/fbfc07f69189a9ce8cfddf40807499d5153f6b88/docs/partial-recovery.md');
+  assert.ok(guide.includes('covex.unspent.v1'));
+  assert.ok(guide.includes('blockDaaScore'));
+});
+
 test('The standalone signer keeps its separate checksum pair', () => {
   const folder = 'releases/cold-20261220-r2/';
   assert.deepEqual(downloads.filter(path => path?.startsWith('releases/cold-')), [folder + 'SHA256SUMS']);

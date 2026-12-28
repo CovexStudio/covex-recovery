@@ -124,7 +124,7 @@ Both readers require a new observation after **15 minutes**. A future timestamp 
 
 1. Open the appropriate file from the extracted directory in a top-level browser tab on a trusted offline device. Check that the address starts with `file:`.
 2. Compare the output, network, amount, lock and branch with records obtained independently. A previous output can have been spent since you saved it.
-3. Review each recipient, fee, signature and condition. Use an external signer with explicit transaction review where required. For Co-sign, the supported slots use Schnorr and SIGHASH_ALL. See [the file exchange guide](https://github.com/CovexStudio/Covex/blob/main/docs/partial-recovery.md).
+3. Review each recipient, fee, signature and condition. Use an external signer with explicit transaction review where required. For Co-sign, the supported slots use Schnorr and SIGHASH_ALL. See [the file exchange guide](https://github.com/CovexStudio/Covex/blob/fbfc07f69189a9ce8cfddf40807499d5153f6b88/docs/partial-recovery.md).
 4. Export the transaction or validation request. The Co-sign export has check-only mode enabled. Use a compatible node to check current inputs and applicable rules. Submission requires a separate deliberate action and network access. Follow up independently for confirmation.
 
 ```mermaid
