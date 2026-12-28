@@ -51,6 +51,15 @@ test('Co-sign documentation stays on the observation format accepted by this arc
   assert.ok(guide.includes('blockDaaScore'));
 });
 
+test('The downloads page points to the audited verification and archive instructions', () => {
+  const pinned = 'https://github.com/CovexStudio/covex-recovery/blob/574dd409c805a16e187b593ca052d8a52cca18d8/docs/offline-kit.md';
+  const instructions = read('docs/offline-kit.md');
+  for (const fragment of ['verify-before-opening', 'previous-releases']) {
+    assert.ok(html.includes('href="' + pinned + '#' + fragment + '"'));
+    assert.ok(instructions.toLowerCase().includes('## ' + fragment.replaceAll('-', ' ')));
+  }
+});
+
 test('The standalone signer keeps its separate checksum pair', () => {
   const folder = 'releases/cold-20261220-r2/';
   assert.deepEqual(downloads.filter(path => path?.startsWith('releases/cold-')), [folder + 'SHA256SUMS']);
