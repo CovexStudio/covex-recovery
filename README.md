@@ -12,18 +12,17 @@ Prepare a spend for a supported Kaspa covenant without opening Studio. Choose th
 **This tool cannot recover a lost wallet, replace a missing signature or override a lock.** Check your kit's claimability and save any required evidence before you need it.
 
 <p align="center">
-  <a href="assets/guide/files.jpg"><img src="assets/guide/files.jpg" width="31%" alt="Recovery download page with separate ZIP and local signer checksums"></a>
-  <a href="assets/guide/kit.jpg"><img src="assets/guide/kit.jpg" width="31%" alt="Empty local recovery tool showing the kit import and claimability panels"></a>
-  <a href="assets/guide/export.jpg"><img src="assets/guide/export.jpg" width="31%" alt="Inactive build, broadcast and export controls before any kit is supplied"></a>
+  <a href="assets/guide/kit.jpg"><img src="assets/guide/kit.jpg" width="39%" alt="Local signer showing the kit import and claimability panels"></a>
+  <a href="assets/guide/export.jpg"><img src="assets/guide/export.jpg" width="56%" alt="Inactive build, broadcast and export controls before any kit is supplied"></a>
 </p>
 
-*The download page and empty signer rendered locally with network access blocked. No recovery kit, keys or signed transaction were used.*
+*Two views of the standalone signer, opened offline without a kit or private keys. Select either image to enlarge it.*
 
 ## Which file do you have?
 
-A [Studio design export](https://github.com/CovexStudio/Covex/blob/development/astra-ultra/docs/showcase/README.md) restores an editable page. To prepare a spend, keep the separate script, output reference and path-specific evidence required by your recovery tool.
+A Studio design export restores an editable page. The [Nightwalk example](https://github.com/CovexStudio/Covex/blob/e3b43320535defb2625fdff662ff4d5352486d26/docs/showcase/README.md) shows what that file contains. To prepare a spend, keep the script, output reference and evidence for the spending path separately.
 
-The [December 27 revision 2 ZIP](docs/offline-kit.md) requires [fresh coin records](docs/offline-kit.md#obtain-a-coin-record) for both Logic and Co-sign. Each check expires after 15 minutes. Co-sign supports fee inputs between covenant inputs. For a transaction with a public payload, keep an independent copy of the exact payload bytes. See the [earlier versions](docs/offline-kit.md#previous-releases) for their checksums and limitations.
+The [December 27 revision 2 ZIP](docs/offline-kit.md) requires a [fresh coin record](docs/offline-kit.md#obtain-a-coin-record) for both Logic and Co-sign. Include every input, even the coins used to pay fees. The record expires 15 minutes after the lookup begins. Co-sign preserves fee inputs between covenant inputs. If the transaction has a public payload, keep an independent copy of its exact bytes. See [earlier versions](docs/offline-kit.md#previous-releases) for their checksums and limitations.
 
 | What you saved | Your next step |
 | --- | --- |
@@ -55,7 +54,7 @@ A matching output can still be locked. Verify its exact amount, covenant binding
 
 ### When to save your records
 
-**Before funding**, you can [design a page locally](https://github.com/CovexStudio/Covex/blob/development/astra-ultra/docs/showcase/README.md) and export it without connecting a wallet. Keep that editable copy separate from the recovery records for the funded output.
+**Before funding**, you can design and export a page locally without connecting a wallet. Keep that editable copy separate from the recovery records for the funded output.
 
 In [Build](https://covex.studio/build), save the source, constructor values, compiled script and eligible spending paths before funding. Keep the network, transaction ID, output index and exact amount once available. A node can accept the funding transaction while confirmation is pending. Recheck the live output, its binding and any required maturity before attempting a spend. Track each successor output separately.
 
@@ -150,6 +149,8 @@ foreach ($file in 'covex-cold-recovery.html', 'family-project.js') {
 For an offline workflow, keep the signing device disconnected and use a separate trusted device for chain data and submission. A matching checksum establishes file integrity against the chosen manifest. It cannot establish that the selected output is unspent, the destination is correct or the script accepts the witness.
 
 ## Reproduce the files
+
+With Node.js 22, run `node --test scripts/verify-downloads.test.mjs` from this repository to compare the download page, this guide and the default ZIP verifier. This offline check does not open either recovery tool.
 
 **Offline option with no package installation.** Keep trusted checkouts of Covex and this repository side by side. From their parent directory with Node.js 22, rebuild the dated pair from the historical files. The [converter](https://github.com/CovexStudio/Covex/blob/main/frontend/tools/cold-recovery/from-archive.mjs) checks both versions against pinned hashes. Use a new directory.
 
