@@ -19,9 +19,10 @@ const guide = read('docs/offline-kit.md').split('## Previous releases')[0];
 const downloads = [...html.matchAll(/<a\b[^>]*\bdownload\b[^>]*>/gi)].map(([tag]) =>
   tag.match(/\bhref=["']([^"']+)["']/i)?.[1]);
 
-test('The recovery page downloads the verified Logic and Co-sign ZIP and its matching manifest', () => {
+test('The recovery page downloads the verified Logic, Co-sign and Build ZIPs and matching manifests', () => {
   assert.deepEqual(downloads.filter(path => !path?.startsWith('releases/cold-')), [
     folder + archive, folder + 'SHA256SUMS',
+    'build/v1/covex-build-recovery-v1.zip', 'build/v1/SHA256SUMS',
   ]);
 });
 

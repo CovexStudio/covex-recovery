@@ -19,7 +19,9 @@ if (lines.length !== files.length || !lines.every((line, i) =>
   throw Error('Invalid release manifest. Check the trusted repository revision.');
 }
 const [archive, directory, ...extra] = args;
-if (extra.length) throw Error('Use node scripts/verify-kit.mjs [--release version] [archive.zip] [extracted-folder]');
+if (extra.length || args.some(path => !path.trim())) {
+  throw Error('Use node scripts/verify-kit.mjs [--release version] [archive.zip] [extracted-folder]');
+}
 async function verify(file, i) {
   const stat = await lstat(file);
   if (!stat.isFile() || stat.size > 2_000_000) throw Error('Expected a regular release file for '+files[i]);
@@ -28,8 +30,8 @@ async function verify(file, i) {
   }
   console.log(files[i]+' OK');
 }
-await verify(archive || resolve(release, files[0]), 0);
-if (directory) {
+await verify(archive ?? resolve(release, files[0]), 0);
+if (directory !== undefined) {
   for (const i of [1,2,3]) await verify(resolve(directory,files[i]),i);
   if ((await readFile(resolve(directory,'SHA256SUMS'),'utf8')) !== lines.slice(1).join('\n')+'\n') {
     throw Error('The enclosed checksums differ from the trusted copy.');

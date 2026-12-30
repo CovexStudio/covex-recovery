@@ -3,6 +3,10 @@ import {createHash} from 'node:crypto';
 import {readFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 
+const args = process.argv.slice(2);
+if (args.length > 1 || args.some(path => !path.trim())) {
+  throw Error('Use node scripts/verify-project.mjs [project-recovery.html]');
+}
 const root=resolve(import.meta.dirname,'..');
 const verified=async(path,digest,label)=>{
   const actual=createHash('sha256').update(await readFile(path)).digest('hex');
@@ -18,4 +22,4 @@ for(const label of ['family-project.js','covex-cold-recovery.html']){
 }
 const ref=await manifest('project-recovery.sha256');
 if(ref.length!==1||!/^[a-f0-9]{64}  project-recovery\.html$/.test(ref[0]))throw Error('Check the trusted project reference.');
-await verified(resolve(process.argv[2]||'project-recovery.html'),ref[0].slice(0,64),'project-recovery.html');
+await verified(resolve(args[0] ?? 'project-recovery.html'),ref[0].slice(0,64),'project-recovery.html');

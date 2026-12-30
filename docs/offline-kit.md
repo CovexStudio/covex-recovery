@@ -1,5 +1,13 @@
 # Check your offline recovery tools
 
+**Already have a ZIP from Covex Studio?** Match the filename to the release before you extract anything. If you have `covex-recovery-20261221.zip`, use the [December 21 checksums](../releases/20261221/SHA256SUMS) and run this command from a trusted checkout. Replace the path with the location of your download.
+
+```sh
+node scripts/verify-kit.mjs --release 20261221 /path/to/covex-recovery-20261221.zip
+```
+
+The December 21 readers do not check how recently the output was observed. Confirm independently that each output is still unspent. For any other filename, use its [matching release](#previous-releases). The instructions below cover December 30 revision 3.
+
 **[Download the December 30 revision 3 ZIP](../releases/20261230-r3/covex-recovery-20261230-r3.zip?raw=true)**&emsp;[Reference checksums](../releases/20261230-r3/SHA256SUMS)&emsp;[Verification script](../scripts/verify-kit.mjs)
 
 This kit is for people with a Logic Studio project or a Co-sign request. If you have a covenant recovery kit instead, keep the [standalone signer and Project reader](../README.md#verify-the-december-20-signer) together. The files are different.
@@ -148,6 +156,8 @@ sequenceDiagram
 Arrows represent manual file transfers between devices. The offline tool has no node connection. The [Logic project guide](project-recovery.md) explains the single-input limits. A lost signature, missing preimage or unsatisfied time constraint cannot be replaced by a recovery file.
 
 ## Reproduce the archive
+
+The website, source repository and offline downloads can update separately. If your checkout lacks the matching release reference, verify the downloaded ZIP against its independently trusted dated manifest. Wait for the matching source before attempting to reproduce that release.
 
 Use a trusted [Covex checkout](https://github.com/CovexStudio/Covex) containing `frontend/tools/checksums/20261230-r3.sha256`. Compare that file with the [dated manifest](../releases/20261230-r3/SHA256SUMS) before building. In `frontend/`, run
 

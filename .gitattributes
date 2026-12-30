@@ -1,3 +1,8 @@
 covex-cold-recovery.html binary
+family-project.js text eol=lf
+SHA256SUMS text eol=lf
+*.sha256 text eol=lf
+build/*/*.zip binary
+build/*/SHA256SUMS text eol=lf
 releases/*/*.zip binary
 releases/*/SHA256SUMS text eol=lf

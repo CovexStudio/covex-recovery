@@ -3,13 +3,13 @@
   <img src="assets/guide/hero.svg" alt="Covex cold recovery. Check the files. Keep your kit." width="1200">
 </picture>
 
-**[Logic and Co-sign ZIP](releases/20261230-r3/covex-recovery-20261230-r3.zip?raw=true)**&emsp;[Verify the ZIP](docs/offline-kit.md)&emsp;**[December 20 signer](#verify-the-december-20-signer)**&emsp;[Earlier files](#save-and-verify)&emsp;[Recovery guide](docs/index.md)
-
 # Covex Recovery
 
-Prepare a spend for a supported Kaspa covenant without opening Studio. Choose the tool that matches your saved file. The standalone signer and the dated ZIP have separate checksums and signing procedures.
+Prepare a covenant spend from the files you saved, even when Covex Studio is unavailable. Match your file to a reader, verify the download and check the current output against an independent Kaspa node.
 
-**This tool cannot recover a lost wallet, replace a missing signature or override a lock.** Check your kit's claimability and save any required evidence before you need it.
+**[Build reader](build/v1/covex-build-recovery-v1.zip?raw=true)**&emsp;**[Logic and Co-sign](releases/20261230-r3/covex-recovery-20261230-r3.zip?raw=true)**&emsp;**[Standalone signer](#verify-the-december-20-signer)**&emsp;[Earlier files](#save-and-verify)&emsp;[Recovery guide](docs/index.md)
+
+These tools cannot recover a lost wallet, replace missing evidence or override a spending condition. Keep secret material offline. Check what each exit requires before you fund a covenant.
 
 <p align="center">
   <a href="assets/guide/kit.jpg"><img src="assets/guide/kit.jpg" width="39%" alt="Local signer showing the kit import and claimability panels"></a>
@@ -20,12 +20,13 @@ Prepare a spend for a supported Kaspa covenant without opening Studio. Choose th
 
 ## Which file do you have?
 
-A Studio design export restores an editable page. The [Nightwalk example](https://github.com/CovexStudio/Covex/blob/e3b43320535defb2625fdff662ff4d5352486d26/docs/showcase/README.md) shows what that file contains. To prepare a spend, keep the script, output reference and evidence for the spending path separately.
+A Studio design export restores the editable page. Keep the funded script, output reference and required evidence in a separate recovery file.
 
 The [December 30 revision 3 ZIP](docs/offline-kit.md) requires a [fresh coin record](docs/offline-kit.md#obtain-a-coin-record) for both Logic and Co-sign. Include every input, even the coins used to pay fees. The record expires 15 minutes after the lookup begins. Co-sign preserves fee inputs between covenant inputs. If the transaction has a public payload, keep an independent copy of its exact bytes. See [earlier versions](docs/offline-kit.md#previous-releases) for their checksums and limitations.
 
 | What you saved | Your next step |
 | --- | --- |
+| A Build recovery plan and separate checksum | [Verify the Build reader](#verify-the-build-reader) and open `build-recovery.html` offline. |
 | A covenant recovery kit | [Verify the two files](#verify-the-december-20-signer) and open the HTML offline. Check which spending path the kit supports. |
 | A public Logic Studio v1 project | [Verify the offline ZIP](docs/offline-kit.md) and open `project-recovery.html`. [Earlier single-file release](docs/project-recovery.md) |
 | A Co-sign v1 transaction | [Save the offline ZIP](releases/20261230-r3/covex-recovery-20261230-r3.zip?raw=true) and [verify it](docs/offline-kit.md). Open `partial-recovery.html` with independent input records. |
@@ -33,7 +34,7 @@ The [December 30 revision 3 ZIP](docs/offline-kit.md) requires a [fresh coin rec
 | A `covex.spend.v1` public record | [Check its fields and lock](https://github.com/CovexStudio/Covex/blob/main/docs/external-projects.md) or inspect it in [Build → Spend](https://covex.studio/build?mode=spend). The ZIP tools still need their original Logic or Co-sign input. |
 | Only the event link | Save the rules, redeem script and outpoint while they are available. Confirm what signatures and other evidence the spend requires. |
 
-The two offline ZIP tools accept public data and external signatures. They cannot discover coins, sign with a private key or submit a transaction. The standalone signer below has a separate verification process.
+The Logic and Co-sign readers check public data and external signatures. They cannot discover coins, sign with a private key or submit a transaction. The standalone signer below has a separate verification process.
 
 A public record can preserve a redeem script, output reference and public state. Verify the current coin independently. Match its transaction ID, output index, amount, network and locking script before preparing a spend. If any field differs, stop and locate the current output before signing. Keep any [wallet approvals](https://github.com/CovexStudio/Covex-Wallet#before-you-approve), preimages and private recovery material separate. An old kit containing a secret must stay offline. A successful import cannot establish that a spending path remains available.
 
@@ -59,6 +60,20 @@ A matching output can still be locked. Verify its exact amount, covenant binding
 In [Build](https://covex.studio/build), save the source, constructor values, compiled script and eligible spending paths before funding. Keep the network, transaction ID, output index and exact amount once available. A node can accept the funding transaction while confirmation is pending. Recheck the live output, its binding and any required maturity before attempting a spend. Track each successor output separately.
 
 Publishing an event makes its interface public. Keep your recovery records private. A custom script needs a compatible transaction builder and an exact witness. An unsupported script can require another tool even when it compiled and funded successfully.
+
+## Verify the Build reader
+
+Use a trusted copy of this repository and Node.js 22. Check the [archive checksum](build/v1/SHA256SUMS) against an independently retained reference. The following commands verify the ZIP before extraction and each file after extraction on Linux. Start in the repository root with a new destination directory.
+
+```sh
+node scripts/verify-build-reader.mjs build/v1/covex-build-recovery-v1.zip &&
+unzip build/v1/covex-build-recovery-v1.zip -d build-verified &&
+(cd build-verified && sha256sum --check build-recovery.sha256)
+```
+
+If any check fails, stop. Keep the original ZIP and compare the filename and checksums with the release you intended to use. Never edit a checksum to resolve a mismatch.
+
+Disconnect the computer and open `build-verified/build-recovery.html`. Use the original plan, the separate digest saved at funding review, and fresh public records for the exact transaction and unspent output. The reader can reconstruct supported unsigned withdrawals. It cannot authenticate your node, sign or submit a transaction. See the [Build file guide](build/v1/README.txt) for required fields and supported exits.
 
 ## Verify the December 20 signer
 

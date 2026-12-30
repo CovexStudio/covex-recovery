@@ -1,5 +1,7 @@
 # Preparing a recovery kit
 
+For a plan saved in Build, keep the [Build reader](../build/v1/covex-build-recovery-v1.zip?raw=true), the [archive checksum](../build/v1/SHA256SUMS) and the [file instructions](../build/v1/README.txt). Check the ZIP against an independently trusted reference before opening it. Keep the plan checksum separate. A match between two files does not establish that the transaction is accepted or that the output is unspent.
+
 First [identify your file](../README.md#which-file-do-you-have). A public source archive and a recovery project can both contain a file named `project.json`. Check the format and the original export method before selecting a tool. Never enter private wallet information into a downloaded event page.
 
 For each funded coin, keep the network, transaction ID, output index, amount, script, spending conditions and recovery instructions together. A successor transaction can change the live outpoint and the required witness. Update the record when the state changes. Store sensitive material separately.
