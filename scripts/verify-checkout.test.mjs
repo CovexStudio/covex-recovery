@@ -67,6 +67,8 @@ test('The downloads page points older website users to the version check', () =>
   const page = readFileSync(join(root, 'index.html'), 'utf8');
   assert.ok(page.includes('href="https://github.com/CovexStudio/covex-recovery/blob/main/docs/offline-kit.md"'));
   assert.match(page, /December 21 ZIP/);
+  assert.match(page, /<a class="compat" [^>]+>Check a December 21 ZIP from Studio<\/a>/);
+  assert.match(page, /\.compat\s*\{[^}]*display:\s*flex;[^}]*min-height:\s*44px;/);
 });
 
 for (const [file, args] of [

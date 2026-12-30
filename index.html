@@ -31,6 +31,7 @@
   .cta.secondary { background: transparent; color: var(--text); border: 1px solid rgba(255,255,255,0.14); font-weight: 650; }
   .links { display: flex; flex-wrap: wrap; gap: 10px 20px; margin-top: 16px; }
   .links a { display: inline-flex; min-height: 44px; align-items: center; }
+  .compat { display: flex; align-items: center; min-height: 44px; }
   main { overflow-wrap: anywhere; }
   @media (max-width: 480px) {
     .wrap { padding: 32px 16px 48px; }
@@ -49,7 +50,7 @@
       <h2>Logic project or Co-sign request</h2>
       <p>Use the December 30 revision 3 ZIP for a public Logic Studio v1 project or a mainnet Co-sign v1 request. Both tools assemble external signatures without submitting a transaction.</p>
       <p>Supply an independent record of every unspent input, including coins used to pay fees. The record expires 15 minutes after the lookup begins.</p>
-      <p>Have the December 21 ZIP from Studio? <a href="https://github.com/CovexStudio/covex-recovery/blob/main/docs/offline-kit.md" rel="noreferrer">Check the filename and use its original checksums.</a></p>
+      <a class="compat" href="https://github.com/CovexStudio/covex-recovery/blob/main/docs/offline-kit.md" rel="noreferrer">Check a December 21 ZIP from Studio</a>
       <a class="cta" href="releases/20261230-r3/covex-recovery-20261230-r3.zip" download>Save recovery ZIP</a>
       <a class="cta secondary" href="releases/20261230-r3/SHA256SUMS" download>Save ZIP checksums</a>
       <div class="links">
