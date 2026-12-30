@@ -52,7 +52,7 @@ test('Co-sign documentation stays on the observation format accepted by this arc
 });
 
 test('The downloads page points to the audited verification and archive instructions', () => {
-  const pinned = 'https://github.com/CovexStudio/covex-recovery/blob/b3512f1c0e78c90961e8bea3203325228b47685f/docs/offline-kit.md';
+  const pinned = 'https://github.com/CovexStudio/covex-recovery/blob/da5072fec79549c0de4cb70c8c989fa879fc62c7/docs/offline-kit.md';
   const instructions = read('docs/offline-kit.md');
   for (const fragment of ['verify-before-opening', 'previous-releases']) {
     assert.ok(html.includes('href="' + pinned + '#' + fragment + '"'));
