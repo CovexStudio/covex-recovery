@@ -11,7 +11,7 @@ For each funded coin, keep the network, transaction ID, output index, amount, sc
   <img src="../assets/guide/ecosystem.svg" alt="Covex publishes the interface. Covex Wallet signs after approval. Kaspa verifies the spend. Offline recovery provides a separate path for supported contracts." width="1200">
 </picture>
 
-For a public Logic Studio v1 project or a mainnet Co-sign v1 request, [verify the December 27 revision 2 ZIP](offline-kit.md). Both readers in the ZIP require [current independent coin records](offline-kit.md#obtain-a-coin-record). The rest of this guide covers the standalone signer.
+For a public Logic Studio v1 project or a mainnet Co-sign v1 request, [verify the December 30 ZIP](offline-kit.md). Both readers in the ZIP require [current independent coin records](offline-kit.md#obtain-a-coin-record). The rest of this guide covers the standalone signer.
 
 ## What to keep
 

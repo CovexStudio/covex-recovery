@@ -2,9 +2,11 @@
 
 Use this route if you saved a **version 1 public Logic Studio project**, including all required public keys. For a cold recovery kit or family project, [use the original two files](../README.md#save-and-verify). The formats serve different purposes.
 
-The instructions below refer to the **historical standalone file**. The newer [dated ZIP](offline-kit.md) includes a rebuilt project tool and a separate Co-sign tool. For a project with SHA-256 spending conditions, use the [December 27 revision 2 reader](offline-kit.md#obtain-a-coin-record) with a fresh independent coin record. Logic readers released before December 27 rely on you to check that each input is still unspent. Always use the checksums for the release you chose.
+The instructions below refer to the **historical standalone file**. The newer [dated ZIP](offline-kit.md) includes a rebuilt project tool and a separate Co-sign tool. For a project with SHA-256 spending conditions, use the [December 30 reader](offline-kit.md#obtain-a-coin-record) with a fresh independent coin record. Logic readers released before December 27 rely on you to check that each input is still unspent. Always use the checksums for the release you chose.
 
 ## Prepare while you have access
+
+If you have a [public recovery bundle](project-bundles.md), check the reader’s compatibility before opening it. Keep the original public project for the historical kit.
 
 1. Save your exported project JSON, its original locking address, transaction ID, output index, script and exact amount in sompi. Record each successor output separately. Keep the keys, approvals and preimages required by the relevant branch secure and separate.
 2. Save the [standalone HTML](https://covex.studio/tools/project-recovery.html) as `project-recovery.html`. Use **Save link as**. Opening it online only displays download instructions.
