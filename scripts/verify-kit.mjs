@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { readFile, lstat } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
-const versions = ['20261219', '20261219-r2', '20261220', '20261221', '20261226', '20261227', '20261227-r2', '20261230', '20261230-r2'];
+const versions = ['20261219', '20261219-r2', '20261220', '20261221', '20261226', '20261227', '20261227-r2', '20261230', '20261230-r2', '20261230-r3'];
 const args = process.argv.slice(2);
 let version = versions.at(-1);
 if (args[0] === '--release') {
