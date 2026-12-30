@@ -1,6 +1,6 @@
 # Public project recovery bundles
 
-The [December 30 ZIP](offline-kit.md) includes a detached project reader for version 1 recovery bundles. Before relying on it, confirm that your independently verified kit accepts a **Public project file or recovery bundle**. Keep the original public project for older readers. A release must include the upgraded reader and its checksums before it can claim bundle support.
+The [December 30 revision 2 ZIP](offline-kit.md) includes a detached project reader for version 1 recovery bundles. Before relying on it, confirm that your independently verified kit accepts a **Public project file or recovery bundle**. Keep the original public project for older readers. A release must include the upgraded reader and its checksums before it can claim bundle support.
 
 ## Save both records before funding
 

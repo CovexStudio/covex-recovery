@@ -1,6 +1,6 @@
 # Check your offline recovery tools
 
-**[Download the December 30 ZIP](../releases/20261230/covex-recovery-20261230.zip?raw=true)**&emsp;[Reference checksums](../releases/20261230/SHA256SUMS)&emsp;[Verification script](../scripts/verify-kit.mjs)
+**[Download the December 30 revision 2 ZIP](../releases/20261230-r2/covex-recovery-20261230-r2.zip?raw=true)**&emsp;[Reference checksums](../releases/20261230-r2/SHA256SUMS)&emsp;[Verification script](../scripts/verify-kit.mjs)
 
 This kit is for people with a Logic Studio project or a Co-sign request. If you have a covenant recovery kit instead, keep the [standalone signer and Project reader](../README.md#verify-the-december-20-signer) together. The files are different.
 
@@ -15,12 +15,12 @@ Neither HTML file asks for a private key or broadcasts. Keep any preimage privat
 
 ### Which revision do I need?
 
-| Input | December 30 | December 19 revision 2 |
+| Input | December 30 revision 2 | December 19 revision 2 |
 | --- | --- | --- |
 | Current observations for every input | Required for both readers | No freshness check |
 | Supported Logic branch with a SHA-256 condition | Supported | Supported |
-| Ordinary fee inputs interleaved with script-hash inputs | Supported | Use December 30 |
-| Non-empty public transaction payload | Requires independent `payloadHex` | Use December 30 |
+| Ordinary fee inputs interleaved with script-hash inputs | Supported | Use December 30 revision 2 |
+| Non-empty public transaction payload | Requires independent `payloadHex` | Use December 30 revision 2 |
 
 Keep the original Logic project and compare its rebuilt lock with your independently recorded output. For Co-sign, supply the original input order, a separate coin record for every input and the complete request with supported Schnorr signature slots. Only unbound ordinary fee coins with a single required signature are supported.
 
@@ -33,16 +33,16 @@ Obtain the checksum from a trusted copy of this repository, ideally a revision y
 The expected ZIP SHA-256 for this release is
 
 ```text
-b52a94ba1395e0d53cba97e0e8f77c35eff6aafa4e24a9e8e85743bba0d60731
+810448100e8bf04245171f7f9bdbaf21e4d3db0cdb4790c20c5a942e75285c16
 ```
 
-Save the ZIP and [SHA256SUMS](../releases/20261230/SHA256SUMS) in one directory. Verify the archive **before** extracting it. Use a new folder for the extracted files.
+Save the ZIP and [SHA256SUMS](../releases/20261230-r2/SHA256SUMS) in one directory. Verify the archive **before** extracting it. Use a new folder for the extracted files.
 
 ### Linux
 
 ```sh
 head -n 1 SHA256SUMS | sha256sum -c - &&
-  unzip covex-recovery-20261230.zip -d offline &&
+  unzip covex-recovery-20261230-r2.zip -d offline &&
   (cd offline && tail -n +2 ../SHA256SUMS | sha256sum -c -)
 ```
 
@@ -50,7 +50,7 @@ head -n 1 SHA256SUMS | sha256sum -c - &&
 
 ```sh
 head -n 1 SHA256SUMS | shasum -a 256 -c - &&
-  unzip covex-recovery-20261230.zip -d offline &&
+  unzip covex-recovery-20261230-r2.zip -d offline &&
   (cd offline && tail -n +2 ../SHA256SUMS | shasum -a 256 -c -)
 ```
 
@@ -58,7 +58,7 @@ head -n 1 SHA256SUMS | shasum -a 256 -c - &&
 
 ```powershell
 $ErrorActionPreference = 'Stop'
-$files = 'covex-recovery-20261230.zip','README.txt','project-recovery.html','partial-recovery.html'
+$files = 'covex-recovery-20261230-r2.zip','README.txt','project-recovery.html','partial-recovery.html'
 $lines = Get-Content -LiteralPath .\SHA256SUMS
 if ($lines.Count -ne 4) { throw 'Unexpected checksum list' }
 for ($i = 0; $i -lt $files.Count; $i++) {
@@ -76,10 +76,12 @@ for ($i = 0; $i -lt $files.Count; $i++) {
 From the repository root, `node scripts/verify-kit.mjs` checks the included ZIP. To verify the extracted files too, pass both paths.
 
 ```sh
-node scripts/verify-kit.mjs /path/to/covex-recovery-20261230.zip /path/to/offline
+node scripts/verify-kit.mjs /path/to/covex-recovery-20261230-r2.zip /path/to/offline
 ```
 
 If any check fails, leave the kit closed. Keep your original copies and recheck the release and the download. Never send anyone your project, signatures, key material or preimages for troubleshooting.
+
+Revision 2 checks every supplied representation of the covenant binding and authorizing input. If records disagree, keep the originals and read the output again from an independent node.
 
 ## Obtain a coin record
 
@@ -145,7 +147,7 @@ Arrows represent manual file transfers between devices. The offline tool has no 
 
 ## Reproduce the archive
 
-Use a trusted [Covex checkout](https://github.com/CovexStudio/Covex) containing `frontend/tools/checksums/20261230.sha256`. Compare that file with the [dated manifest](../releases/20261230/SHA256SUMS) before building. In `frontend/`, run
+Use a trusted [Covex checkout](https://github.com/CovexStudio/Covex) containing `frontend/tools/checksums/20261230-r2.sha256`. Compare that file with the [dated manifest](../releases/20261230-r2/SHA256SUMS) before building. In `frontend/`, run
 
 ```sh
 npm ci
@@ -157,6 +159,8 @@ The build pins the HTML and ZIP digests. It stops on drift. The cold signer, Pro
 <span id="previous-release"></span>
 
 ## Previous releases
+
+The [December 30 archive](../releases/20261230/covex-recovery-20261230.zip?raw=true) has SHA-256 `b52a94ba1395e0d53cba97e0e8f77c35eff6aafa4e24a9e8e85743bba0d60731`. Use its [matching manifest](../releases/20261230/SHA256SUMS) and `node scripts/verify-kit.mjs --release 20261230`. Retain the original files. Use revision 2 to inspect records with more than one binding field.
 
 The [December 27 revision 2 archive](../releases/20261227-r2/covex-recovery-20261227-r2.zip?raw=true) has SHA-256 `225284a86463518b6549e1418f79d1dff936cd64d15376572b6de3c679d717c9`. Use the [matching manifest](../releases/20261227-r2/SHA256SUMS) and `node scripts/verify-kit.mjs --release 20261227-r2`. It accepts original public Logic projects and Co-sign v1 requests. Use the December 30 archive to check a saved project recovery bundle or a supported transfer to a second project.
 
